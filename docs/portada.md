@@ -59,4 +59,5 @@ No hay flechas de siguiente y anterior.
 
 ## Experiencia laboral
 
-La sección `app-experience-section` muestra la experiencia laboral a continuación del carrusel. Ver [Contenido](contenido.md).
+La sección `app-experience-section` muestra la experiencia a continuación del carrusel, con un enlace a su página completa.
+Ver [Contenido](contenido.md).

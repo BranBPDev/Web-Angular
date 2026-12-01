@@ -11,7 +11,6 @@ import { Cors } from './core/Cors';
 import { HttpError } from './core/errors';
 import { jsonResponse, withHeaders } from './core/http';
 import { Router } from './core/Router';
-import { DocumentDao } from './daos/DocumentDao';
 import { ExperienceDao } from './daos/ExperienceDao';
 import { ProjectDao } from './daos/ProjectDao';
 import { UserDao } from './daos/UserDao';
@@ -54,7 +53,7 @@ export class App {
     const auth = new AuthController(authManager, bearer);
     const account = new AccountController(authorizer, accountManager);
     const admin = new AdminController(authorizer);
-    const content = new ContentController(new ContentManager(new ProjectDao(db), new ExperienceDao(db), new DocumentDao(db)));
+    const content = new ContentController(new ContentManager(new ProjectDao(db), new ExperienceDao(db)));
     const system = new SystemController(googleClientId);
 
     this.cors = new Cors(env.ALLOWED_ORIGINS);
@@ -63,14 +62,11 @@ export class App {
       .get('/api/config', system.config)
       .get('/api/projects', content.projects)
       .get('/api/experience', content.experience)
-      .get('/api/documents', content.documents)
       .post('/api/auth/register', auth.register)
       .post('/api/auth/resend', auth.resend)
       .post('/api/auth/verify', auth.verify)
       .post('/api/auth/login', auth.login)
-      .post('/api/auth/verify/google', auth.verifyWithGoogle)
-      .post('/api/auth/google/login', auth.googleLogin)
-      .post('/api/auth/google/register', auth.googleRegister)
+      .post('/api/auth/google', auth.google)
       .get('/api/auth/me', auth.me)
       .post('/api/account/name', account.updateName)
       .post('/api/account/password/request', account.requestPasswordChange)

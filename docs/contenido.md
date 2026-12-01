@@ -4,9 +4,9 @@
 
 # Contenido
 
-Proyectos, experiencia laboral y documentos: datos en la base de datos, imágenes y componentes que los muestran.
+Proyectos y experiencia laboral: datos en la base de datos, imágenes y componentes que los muestran.
 
-**Contenido:** [Origen de los datos](#origen-de-los-datos) · [Proyectos](#proyectos) · [Experiencia laboral](#experiencia-laboral) · [Documentos](#documentos) · [Cambiar el contenido](#cambiar-el-contenido) · [Imágenes](#imágenes)
+**Contenido:** [Origen de los datos](#origen-de-los-datos) · [Proyectos](#proyectos) · [Experiencia laboral](#experiencia-laboral) · [Editar el contenido](#editar-el-contenido) · [Imágenes](#imágenes)
 
 ---
 
@@ -18,9 +18,8 @@ El contenido vive en Neon y se sirve por la API. Se carga una sola vez y se comp
 |---|---|---|---|
 | Proyectos | `projects` | `GET /api/projects` | Carrusel de la portada y `/projects` |
 | Experiencia laboral | `experiences` | `GET /api/experience` | Sección de la portada y `/experience` |
-| Documentos | `document_blocks` | `GET /api/documents` | `/documents` |
 
-Solo se devuelven las filas visibles, ordenadas por `position`.
+Solo se devuelven las filas con `visible = true`, ordenadas por `position`.
 
 ---
 
@@ -36,7 +35,7 @@ Cada proyecto tiene nombre, enlace, imagen y tipo (`web` o `repo`). El tipo deci
 
 ## Experiencia laboral
 
-Se muestra en orden cronológico, de la más antigua a la más reciente. Cada experiencia alterna el lado de la imagen.
+Cada experiencia alterna el lado de la imagen respecto a la anterior.
 
 | Parte | Presentación |
 |---|---|
@@ -49,43 +48,35 @@ La precisión de las fechas (`year` o `month`) decide si se muestra solo el año
 
 ---
 
-## Documentos
+## Editar el contenido
 
-Componente `app-document-list`: una lista de bloques en orden. Cada bloque es un título (`heading`) o un archivo (`file`).
+Mientras no exista el CMS, se edita en Neon, SQL Editor.
 
-Un archivo se muestra con `app-document-card`:
+```sql
+-- Ocultar un proyecto
+update projects set visible = false where name = 'creiss.es';
 
-| Elemento | Función |
-|---|---|
-| Ver | Abre el archivo en otra pestaña, con el visor del navegador |
-| Descargar | Descarga el archivo con su nombre |
-| Imprimir | Imprime sin salir de la página |
-| Vista previa | PDF incrustado en la propia página (se oculta en pantallas pequeñas; allí se usa Ver) |
+-- Cambiar el orden (menor primero)
+update projects set position = 1 where name = 'HermesApp';
 
-Los archivos se guardan en `public/documents/`. De momento solo está el currículum.
+-- Añadir un proyecto
+insert into projects (name, url, image, kind, position)
+values ('Mi proyecto', 'https://ejemplo.com', '/projects/mi-proyecto.jpg', 'web', 5);
 
----
-
-## Cambiar el contenido
-
-Hasta que exista el CMS, el contenido se cambia en código:
-
-| Quiero | Cómo |
-|---|---|
-| Datos iniciales de una web nueva | `api/src/db/seeds/content.data.ts` (solo se insertan en tablas vacías) |
-| Modificar datos ya existentes | Una migración de datos nueva en `api/src/db/migrations/` que use los DAOs (ejemplo: `M007ExperienceOrder`) |
-| Un tipo de dato nuevo | Un modelo en `models/`, su DAO en `daos/` y una migración que cree la tabla |
+-- Añadir una experiencia con fecha de fin vacía (actualidad)
+insert into experiences (title, role, location, description, start_date, date_precision, image, position)
+values ('Empresa', 'Puesto', 'Ciudad', 'Descripción breve.', date '2026-09-01', 'month', '/experience/empresa.jpg', 0);
+```
 
 ---
 
 ## Imágenes
 
 Las imágenes se guardan en `public/` y se enlazan desde la base de datos con una ruta que empieza por `/`.
-Se preparan al tamaño exacto del contenedor, para que no haga falta recortarlas con CSS.
 
-| Carpeta | Uso | Tamaño |
+| Carpeta | Uso | Formato recomendado |
 |---|---|---|
-| `public/projects/` | Capturas de los proyectos | 1280 x 720 px (16:9), JPG |
-| `public/experience/` | Imagen de cada experiencia | 960 x 720 px (4:3), JPG |
+| `public/projects/` | Capturas de los proyectos | 16:9, 1280 x 720 px, JPG |
+| `public/experience/` | Imagen de cada experiencia | 4:3, 960 x 720 px, JPG |
 
-Para sustituir una imagen, se guarda una nueva con el mismo nombre y las proporciones del contenedor.
+Las imágenes actuales son marcadores de posición. Se sustituyen guardando la imagen real con el mismo nombre de archivo.

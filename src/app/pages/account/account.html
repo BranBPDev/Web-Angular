@@ -1,5 +1,3 @@
 <app-hero eyebrow="Cuenta" heading="Mi cuenta" text="Consulta los datos de tu cuenta y gestiona su seguridad." />
 <app-account-profile />
-@if (session.user()?.hasPassword) {
-  <app-account-password />
-}
+<app-account-password />

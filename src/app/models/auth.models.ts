@@ -5,7 +5,6 @@ export interface User {
   email: string;
   name: string | null;
   role: UserRole;
-  hasPassword: boolean;
   verified: boolean;
   createdAt: string;
 }

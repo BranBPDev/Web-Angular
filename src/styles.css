@@ -112,14 +112,14 @@ app-root, app-main-layout, app-auth-card, app-login, app-register, app-verify {
 }
 
 /* Páginas que se muestran dentro del layout principal: sus bloques se separan con un hueco fijo */
-app-home, app-account, app-admin, app-projects, app-experience, app-documents {
+app-home, app-account, app-admin, app-projects, app-experience {
   display: flex;
   flex-flow: column nowrap;
   gap: var(--space-6);
   width: 100%;
 }
 
-app-header, app-footer, app-hero, app-document-list, app-document-card, app-panel, app-form-field, app-breadcrumbs, app-remote-state, app-section-header,
+app-header, app-footer, app-hero, app-panel, app-form-field, app-breadcrumbs, app-remote-state, app-section-header,
 app-projects-carousel, app-experience-section, app-experience-list, app-experience-item, app-project-list,
 app-account-profile, app-account-password {
   display: flex;
@@ -216,37 +216,18 @@ app-user-menu, app-icon, app-badge {
   padding: 0 var(--space-4);
 }
 
-.header__side { display: flex; flex-flow: row nowrap; align-items: center; flex: 1 1 0; min-width: 0; }
-.header__side--end { justify-content: flex-end; }
-
-/* Navegación centrada. La barra inferior se dibuja con ::after y aparece al pasar el ratón y en la página actual */
-.header__nav { display: flex; flex-flow: row nowrap; align-items: stretch; justify-content: center; flex: 0 0 auto; gap: var(--space-2); height: 100%; }
+.header__left { display: flex; flex-flow: row nowrap; align-items: center; gap: var(--space-6); min-width: 0; }
+.header__nav { display: flex; flex-flow: row nowrap; align-items: center; gap: var(--space-1); }
 .header__link {
-  position: relative;
-  display: flex;
-  flex-flow: row nowrap;
-  align-items: center;
-  height: 100%;
-  padding: 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
   font-size: var(--size-secondary);
   font-weight: var(--weight-semibold);
   color: var(--color-text-muted);
-  transition: color var(--transition);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
 }
-.header__link::after {
-  content: '';
-  position: absolute;
-  right: var(--space-3);
-  bottom: 0;
-  left: var(--space-3);
-  height: 3px;
-  background: var(--color-primary);
-  border-radius: 3px 3px 0 0;
-  transform: scaleX(0);
-  transition: transform var(--transition);
-}
-.header__link:hover, .header__link--active { color: var(--color-primary); }
-.header__link:hover::after, .header__link--active::after { transform: scaleX(1); }
+.header__link:hover { color: var(--color-accent); background: var(--color-primary-soft); }
+.header__link--active { color: var(--color-accent); background: var(--color-primary-soft); }
 
 .header__brand { display: flex; flex-flow: row nowrap; align-items: center; gap: var(--space-3); }
 .header__logo { display: block; width: 34px; height: auto; }
@@ -522,17 +503,6 @@ app-user-menu, app-icon, app-badge {
 
 .project-list { display: flex; flex-flow: column nowrap; gap: var(--space-5); width: 100%; }
 
-/* Documentos: título, acciones y vista previa del archivo */
-.document-list { display: flex; flex-flow: column nowrap; gap: var(--space-5); width: 100%; }
-
-.document-card { display: flex; flex-flow: column nowrap; gap: var(--space-4); width: 100%; padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-.document-card__header { display: flex; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.document-card__actions { display: flex; flex-flow: row wrap; align-items: center; gap: var(--space-2); }
-.document-card__preview { display: block; width: 100%; height: 75vh; min-height: 480px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
-
-/* Marco oculto que se usa para imprimir un documento */
-.print-frame { position: fixed; right: 0; bottom: 0; width: 0; height: 0; border: 0; }
-
 /* Experiencia: descripción a un lado e imagen al otro, alternando */
 .experience-list { display: flex; flex-flow: column nowrap; gap: var(--space-7); width: 100%; }
 
@@ -580,7 +550,6 @@ app-user-menu, app-icon, app-badge {
 }
 
 @media (max-width: 760px) {
-  .document-card__preview { display: none; }
   .experience-item, .experience-item--reverse { flex-flow: column-reverse nowrap; align-items: stretch; gap: var(--space-4); }
   .experience-item__image { flex: 0 0 auto; max-width: 100%; width: 100%; }
   .project-card--horizontal { flex-flow: column nowrap; }
@@ -590,7 +559,6 @@ app-user-menu, app-icon, app-badge {
 @media (max-width: 560px) {
   :root { --carousel-card-width: 240px; }
   .header__inner { padding: 0 var(--space-3); }
-  .header__link { padding: 0 var(--space-2); }
-  .header__link::after { right: var(--space-2); left: var(--space-2); }
+  .header__left { gap: var(--space-3); }
   .header__name { display: none; }
 }

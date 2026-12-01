@@ -23,17 +23,14 @@ Cómo se publica la web y la API.
 ## Proceso de compilación
 
 - Cada `push` a `main` lanza el workflow correspondiente según los archivos modificados.
-- El workflow de la API pone la base de datos al día (migraciones y datos iniciales) antes de publicar el Worker.
 - El CSS se minifica en la compilación de producción.
 - El workflow copia `index.html` como `404.html` para que las rutas de Angular no fallen al recargar.
-- Los cambios solo en `docs/`, `api/`, `testing/` o archivos `.md` no vuelven a desplegar la web.
+- Los cambios solo en `docs/`, `database/`, `testing/` o archivos `.md` no vuelven a desplegar la web.
 
 ---
 
-## Workflows
+## Orden recomendado con cambios de base de datos
 
-| Workflow | Cuándo se ejecuta | Qué hace |
-|---|---|---|
-| `deploy.yml` | Cambios en la web | Compila Angular y publica en GitHub Pages |
-| `deploy-api.yml` | Cambios en `api/` | Migra la base de datos y publica el Worker |
-| `set-role.yml` | A mano (Run workflow) | Cambia el rol de un usuario (`admin` o `user`) |
+1. Ejecutar la migración nueva en Neon.
+2. Subir los cambios (`git push` o el panel de automatización).
+3. Comprobar los workflows en la pestaña Actions de GitHub.

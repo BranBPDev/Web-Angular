@@ -31,12 +31,6 @@ jobs:
         working-directory: api
         run: npm install --no-audit --no-fund --legacy-peer-deps
 
-      - name: Poner la base de datos al día
-        working-directory: api
-        run: npm run db:migrate
-        env:
-          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
-
       - name: Desplegar Worker y cargar secretos
         uses: cloudflare/wrangler-action@v3
         with:

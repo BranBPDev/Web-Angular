@@ -8,6 +8,4 @@ export class ContentController {
   projects = async (): Promise<Response> => jsonResponse({ projects: await this.content.listProjects() });
 
   experience = async (): Promise<Response> => jsonResponse({ experience: await this.content.listExperience() });
-
-  documents = async (): Promise<Response> => jsonResponse({ documents: await this.content.listDocuments() });
 }

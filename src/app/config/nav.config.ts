@@ -9,5 +9,4 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Proyectos', path: APP_ROUTES.projects },
   { label: 'Experiencia', path: APP_ROUTES.experience },
-  { label: 'Documentos', path: APP_ROUTES.documents },
 ];

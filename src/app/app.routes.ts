@@ -7,7 +7,6 @@ import { MainLayout } from './layouts/main-layout/main-layout';
  *   /                  portada
  *   /projects          proyectos            (detalle: /projects/<nombre>, como hija de 'projects')
  *   /experience        experiencia laboral
- *   /documents         documentos (currículum…)
  *   /account           cuenta del usuario
  *   /admin             administración
  *   /login  /register  /verify              acceso (sin cabecera ni pie)
@@ -39,12 +38,6 @@ export const routes: Routes = [
         title: 'Experiencia · branbp.com',
         data: { breadcrumb: 'Experiencia' },
         loadComponent: () => import('./pages/experience/experience').then((m) => m.ExperiencePage),
-      },
-      {
-        path: 'documents',
-        title: 'Documentos · branbp.com',
-        data: { breadcrumb: 'Documentos' },
-        loadComponent: () => import('./pages/documents/documents').then((m) => m.DocumentsPage),
       },
       {
         path: 'account',

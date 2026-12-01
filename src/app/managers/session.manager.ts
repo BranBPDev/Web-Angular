@@ -50,14 +50,6 @@ export class SessionManager {
     this.currentUser.set(user);
   }
 
-  async loginWithGoogle(idToken: string): Promise<void> {
-    this.start(await this.auth.loginWithGoogle(idToken));
-  }
-
-  async registerWithGoogle(idToken: string): Promise<void> {
-    this.start(await this.auth.registerWithGoogle(idToken));
-  }
-
   logout(): void {
     this.tokens.clear();
     this.currentUser.set(null);

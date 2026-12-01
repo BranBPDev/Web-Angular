@@ -28,14 +28,6 @@ export class AuthDao {
   }
 
   verifyWithGoogle(email: string, idToken: string): Promise<Session> {
-    return this.api.post<Session>('/auth/verify/google', { email, idToken });
-  }
-
-  loginWithGoogle(idToken: string): Promise<Session> {
-    return this.api.post<Session>('/auth/google/login', { idToken });
-  }
-
-  registerWithGoogle(idToken: string): Promise<Session> {
-    return this.api.post<Session>('/auth/google/register', { idToken });
+    return this.api.post<Session>('/auth/google', { email, idToken });
   }
 }

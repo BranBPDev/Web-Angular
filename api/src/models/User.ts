@@ -4,9 +4,7 @@ export interface User {
   id: string;
   email: string;
   name: string | null;
-  /** Nulo en las cuentas creadas con Google (no tienen contraseña). */
-  passwordHash: string | null;
-  googleSub: string | null;
+  passwordHash: string;
   role: UserRole;
   verifiedAt: Date | null;
   createdAt: Date;
@@ -18,7 +16,6 @@ export interface PublicUser {
   email: string;
   name: string | null;
   role: UserRole;
-  hasPassword: boolean;
   verified: boolean;
   createdAt: string;
 }
@@ -28,7 +25,6 @@ export const toPublicUser = (user: User): PublicUser => ({
   email: user.email,
   name: user.name,
   role: user.role,
-  hasPassword: user.passwordHash !== null,
   verified: user.verifiedAt !== null,
   createdAt: user.createdAt.toISOString(),
 });

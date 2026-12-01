@@ -29,19 +29,9 @@ export class AuthController {
     return jsonResponse(await this.auth.login(Validator.email(body['email']), Validator.requiredText(body['password'], 'password', SECURITY.PASSWORD_MAX_LENGTH)));
   };
 
-  verifyWithGoogle = async (request: Request): Promise<Response> => {
+  google = async (request: Request): Promise<Response> => {
     const body = await readJson(request);
     return jsonResponse(await this.auth.verifyWithGoogle(Validator.email(body['email']), Validator.requiredText(body['idToken'], 'idToken')));
-  };
-
-  googleLogin = async (request: Request): Promise<Response> => {
-    const body = await readJson(request);
-    return jsonResponse(await this.auth.loginWithGoogle(Validator.requiredText(body['idToken'], 'idToken')));
-  };
-
-  googleRegister = async (request: Request): Promise<Response> => {
-    const body = await readJson(request);
-    return jsonResponse(await this.auth.registerWithGoogle(Validator.requiredText(body['idToken'], 'idToken')), 201);
   };
 
   me = async (request: Request): Promise<Response> => {
