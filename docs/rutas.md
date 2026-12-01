@@ -17,6 +17,7 @@ Mapa de URL y convención para añadir páginas nuevas. Todas se declaran en `sr
 | `/` | Portada | Con sesión | Sí | No (es la página padre) |
 | `/projects` | Proyectos | Con sesión | Sí | Inicio > Proyectos |
 | `/experience` | Experiencia laboral | Con sesión | Sí | Inicio > Experiencia |
+| `/documents` | Documentos | Con sesión | Sí | Inicio > Documentos |
 | `/account` | Mi cuenta | Con sesión | Sí | Inicio > Mi cuenta |
 | `/admin` | Administración | Administrador | Sí | Inicio > Administración |
 | `/login` | Iniciar sesión | Sin sesión | No | No |

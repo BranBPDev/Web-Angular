@@ -41,8 +41,22 @@ Parámetros (longitud del código, caducidad, intentos, esperas): `api/src/confi
 1. `POST /api/auth/register` crea el usuario sin verificar y envía un código de 6 dígitos (caduca en 15 minutos).
 2. El usuario verifica su correo de una de estas formas:
    - Con el código: `POST /api/auth/verify` (máximo 5 intentos).
-   - Con Google: `POST /api/auth/google`. Si la cuenta de Google abierta en el navegador coincide con el correo del registro, se verifica sola.
+   - Automáticamente: al abrir la pantalla del código, la web comprueba con Google si el navegador tiene abierta la cuenta de ese correo (`POST /api/auth/verify/google`). Si coincide, se verifica sola. No hay botón ni se pide la cuenta.
 3. `POST /api/auth/login` solo admite usuarios verificados.
+
+---
+
+## Acceso y registro con Google
+
+Los formularios de login y de registro tienen un botón de Google.
+
+| Acción | Endpoint | Comportamiento |
+|---|---|---|
+| Registrarse con Google | `POST /api/auth/google/register` | Crea la cuenta con el correo y el nombre de Google, ya verificada y sin contraseña. Si ese correo ya existe, devuelve un error indicando que inicie sesión |
+| Iniciar sesión con Google | `POST /api/auth/google/login` | Solo entra si ya existe una cuenta con ese correo. Si no existe, devuelve un error indicando que se registre primero |
+
+El servidor valida el ID token con Google y guarda el identificador de la cuenta (`google_sub`) al crear o vincular la cuenta.
+Las cuentas de Google no tienen contraseña, por lo que no muestran la opción de cambiarla en `/account`.
 
 ---
 
@@ -80,10 +94,13 @@ Hay dos roles: `user` (usuario común, el valor por defecto) y `admin`.
 | GET | `/api/config` | Público | Client ID de Google |
 | GET | `/api/projects` | Público | Proyectos (ver [Contenido](contenido.md)) |
 | GET | `/api/experience` | Público | Experiencia laboral (ver [Contenido](contenido.md)) |
+| GET | `/api/documents` | Público | Documentos (ver [Contenido](contenido.md)) |
 | POST | `/api/auth/register` | Público | Crear cuenta y enviar código |
 | POST | `/api/auth/resend` | Público | Reenviar código de verificación |
 | POST | `/api/auth/verify` | Público | Verificar con código |
-| POST | `/api/auth/google` | Público | Verificar con Google |
+| POST | `/api/auth/verify/google` | Público | Verificación automática con Google |
+| POST | `/api/auth/google/login` | Público | Iniciar sesión con Google |
+| POST | `/api/auth/google/register` | Público | Registrarse con Google |
 | POST | `/api/auth/login` | Público | Iniciar sesión |
 | GET | `/api/auth/me` | Sesión | Usuario de la sesión |
 | POST | `/api/account/name` | Sesión | Cambiar el nombre |

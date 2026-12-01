@@ -14,3 +14,8 @@ export interface Experience {
   datePrecision: DatePrecision;
   image: string | null;
 }
+
+/** Datos para crear un registro nuevo (el identificador lo genera la base de datos). */
+export interface NewExperience extends Omit<Experience, 'id'> {
+  position: number;
+}

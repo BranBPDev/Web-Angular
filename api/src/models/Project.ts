@@ -8,3 +8,8 @@ export interface Project {
   image: string;
   kind: ProjectKind;
 }
+
+/** Datos para crear un registro nuevo (el identificador lo genera la base de datos). */
+export interface NewProject extends Omit<Project, 'id'> {
+  position: number;
+}

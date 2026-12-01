@@ -1,12 +1,14 @@
 import { BaseDao } from './BaseDao';
 import { parseRole } from '../models/Role';
+import type { UserRole } from '../models/Role';
 import type { User } from '../models/User';
 
 interface UserRow {
   id: string;
   email: string;
   name: string | null;
-  password_hash: string;
+  password_hash: string | null;
+  google_sub: string | null;
   role: string;
   verified_at: string | Date | null;
   created_at: string | Date;
@@ -29,6 +31,21 @@ export class UserDao extends BaseDao {
     return this.map(row)!;
   }
 
+  /** Alta con Google: sin contraseña y con el correo ya verificado por Google. */
+  async createWithGoogle(email: string, name: string | null, googleSub: string): Promise<User> {
+    const row = await this.one<UserRow>(
+      'insert into users (email, name, google_sub, verified_at) values ($1, $2, $3, now()) returning *',
+      [email, name, googleSub],
+    );
+    return this.map(row)!;
+  }
+
+  async linkGoogle(id: string, googleSub: string): Promise<User | null> {
+    return this.map(
+      await this.one<UserRow>('update users set google_sub = $2, updated_at = now() where id = $1 returning *', [id, googleSub]),
+    );
+  }
+
   async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
     await this.db.query('update users set password_hash = $2, updated_at = now() where id = $1', [id, passwordHash]);
   }
@@ -36,6 +53,12 @@ export class UserDao extends BaseDao {
   async updateName(id: string, name: string | null): Promise<User | null> {
     return this.map(
       await this.one<UserRow>('update users set name = $2, updated_at = now() where id = $1 returning *', [id, name]),
+    );
+  }
+
+  async updateRole(email: string, role: UserRole): Promise<User | null> {
+    return this.map(
+      await this.one<UserRow>('update users set role = $2::user_role, updated_at = now() where email = $1 returning *', [email, role]),
     );
   }
 
@@ -55,6 +78,7 @@ export class UserDao extends BaseDao {
       email: row.email,
       name: row.name,
       passwordHash: row.password_hash,
+      googleSub: row.google_sub,
       role: parseRole(row.role),
       verifiedAt: row.verified_at ? new Date(row.verified_at) : null,
       createdAt: new Date(row.created_at),

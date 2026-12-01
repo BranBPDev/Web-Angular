@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthCard } from '../../components/auth/auth-card/auth-card';
@@ -21,7 +21,6 @@ export class Verify {
 
   private readonly query = inject(ActivatedRoute).snapshot.queryParamMap;
   protected readonly email = this.query.get('email') ?? '';
-  private readonly googleButton = viewChild.required<ElementRef<HTMLElement>>('googleButton');
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     code: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
@@ -41,7 +40,8 @@ export class Verify {
     afterNextRender(() => {
       if (!this.email) return;
       if (this.query.get('sent')) this.cooldown.start(RESEND_COOLDOWN_SECONDS);
-      void this.connectGoogle();
+      // Si el navegador tiene abierta la cuenta de ese correo, Google la confirma y se verifica sin escribir el código.
+      void this.google.autoVerify(this.email, (idToken) => void this.verifyWithGoogle(idToken)).catch(() => undefined);
     });
   }
 
@@ -57,15 +57,6 @@ export class Verify {
     if (ok) {
       this.info.set('Te hemos enviado un código nuevo.');
       this.cooldown.start(RESEND_COOLDOWN_SECONDS);
-    }
-  }
-
-  /** Si el usuario tiene sesión de Google con este correo, Google lo confirma y entra sin código. */
-  private async connectGoogle(): Promise<void> {
-    try {
-      await this.google.attach(this.googleButton().nativeElement, (idToken) => void this.verifyWithGoogle(idToken));
-    } catch {
-      /* Google no disponible: se puede verificar con el código del correo */
     }
   }
 
