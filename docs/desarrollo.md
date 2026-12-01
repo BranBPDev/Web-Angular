@@ -26,3 +26,10 @@ cd api
 npm install
 npx wrangler dev
 ```
+
+Para poner al día una base de datos desde el ordenador (opcional, el despliegue ya lo hace):
+
+```text
+set NEON_DATABASE_URL=postgresql://...
+npm run db:migrate
+```

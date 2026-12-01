@@ -64,9 +64,9 @@ export class AuthManager {
 
   /** Verificación automática: Google certifica que el usuario controla ese correo. */
   async verifyWithGoogle(email: string, idToken: string): Promise<Session> {
-    const googleEmail = await this.google.verifiedEmail(idToken);
-    if (googleEmail !== email) {
-      throw HttpError.badRequest('EMAIL_MISMATCH', `La cuenta de Google (${googleEmail}) no coincide con el correo del registro.`);
+    const identity = await this.google.verify(idToken);
+    if (identity.email !== email) {
+      throw HttpError.badRequest('EMAIL_MISMATCH', `La cuenta de Google (${identity.email}) no coincide con el correo del registro.`);
     }
     const user = await this.users.findByEmail(email);
     if (!user) throw HttpError.notFound('USER_NOT_FOUND', 'No hay ningún registro con ese correo.');
@@ -74,6 +74,33 @@ export class AuthManager {
     const verified = user.verifiedAt ? user : ((await this.users.markVerified(user.id)) ?? user);
     await this.codes.discard(user, 'email_verification');
     return this.createSession(verified);
+  }
+
+  /** Alta con Google: crea la cuenta (sin contraseña, ya verificada) y abre sesión. */
+  async registerWithGoogle(idToken: string): Promise<Session> {
+    const identity = await this.google.verify(idToken);
+    if (await this.users.findByEmail(identity.email)) {
+      throw HttpError.conflict('EMAIL_TAKEN', 'Esta cuenta ya está registrada. Inicia sesión.');
+    }
+    return this.createSession(await this.users.createWithGoogle(identity.email, identity.name, identity.sub));
+  }
+
+  /** Acceso con Google: solo si ya existe una cuenta con ese correo. */
+  async loginWithGoogle(idToken: string): Promise<Session> {
+    const identity = await this.google.verify(idToken);
+    let user = await this.users.findByEmail(identity.email);
+    if (!user) {
+      throw HttpError.notFound('GOOGLE_NOT_REGISTERED', 'No hay ninguna cuenta registrada con esa cuenta de Google. Regístrate primero.');
+    }
+    if (user.googleSub && user.googleSub !== identity.sub) {
+      throw HttpError.unauthorized('INVALID_GOOGLE_TOKEN', 'No se pudo validar la cuenta de Google.');
+    }
+    if (!user.googleSub) user = (await this.users.linkGoogle(user.id, identity.sub)) ?? user;
+    if (!user.verifiedAt) {
+      user = (await this.users.markVerified(user.id)) ?? user;
+      await this.codes.discard(user, 'email_verification');
+    }
+    return this.createSession(user);
   }
 
   async currentUser(userId: string): Promise<PublicUser> {

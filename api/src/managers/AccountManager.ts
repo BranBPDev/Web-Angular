@@ -23,6 +23,9 @@ export class AccountManager {
 
   /** Paso 1: comprueba la contraseña actual, guarda la nueva (ya con hash) y envía el código por correo. */
   async requestPasswordChange(user: User, currentPassword: string, newPassword: string): Promise<void> {
+    if (!user.passwordHash) {
+      throw HttpError.badRequest('NO_PASSWORD', 'Tu cuenta accede con Google y no tiene contraseña.');
+    }
     if (!(await this.passwords.verify(currentPassword, user.passwordHash))) {
       throw HttpError.badRequest('INVALID_CURRENT_PASSWORD', 'La contraseña actual no es correcta.');
     }

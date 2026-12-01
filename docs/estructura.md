@@ -21,11 +21,11 @@ api/                       API (Cloudflare Worker, TypeScript)
   src/managers/              lógica de negocio
   src/daos/                  acceso a datos
   src/models/                entidades
-  src/db/                    conexión a Neon
+  src/db/                    conexión a Neon, migraciones (migrations/) y datos iniciales (seeds/)
+  src/cli/                   comandos: migrate y set-role
   src/utils/                 utilidades genéricas
-database/                  schema.sql, migrations/ y seed/
 docs/                      documentación (el índice está en README.md)
-public/                    favicon.ico, logo.png, projects/ y experience/ (imágenes)
+public/                    favicon.ico, logo.png, projects/, experience/ y documents/
 src/
   index.html                 único HTML con <html>, <head> y <body>
   styles.css                 único archivo de estilos
@@ -46,9 +46,10 @@ src/
       auth/                    auth-card
       home/                    projects-carousel, project-card, experience-section
       projects/                project-list
+      documents/               document-list, document-card
       experience/              experience-list, experience-item
       account/                 account-profile, account-password
-    pages/                   home, projects, experience, account, admin, login, register, verify
+    pages/                   home, projects, experience, documents, account, admin, login, register, verify
     app.routes.ts            todas las rutas
 testing/                   panel de automatización local (no se sube a GitHub)
 ```
@@ -78,7 +79,7 @@ Cada capa solo conoce a la inmediatamente inferior.
 | Etiquetas | Todo son `div`. Solo se usan otras etiquetas cuando es imprescindible: `a`, `button`, `form`, `label`, `input`, `img`, `svg`, `router-outlet` y los componentes propios. |
 | Componentes | Cada pieza (cabecera, pie, sección, campo, tarjeta) es un componente. Las páginas solo los montan. |
 | Layout | Cabecera, migas de pan y pie se definen una sola vez en `layouts/main-layout` y se aplican por ruta. |
-| Datos | El contenido (proyectos, experiencia) vive en la base de datos y se carga por la API. |
+| Datos | El contenido vive en la base de datos y se maneja con modelos y DAOs. No hay archivos SQL: la estructura y los datos iniciales son código (`db/migrations`, `db/seeds`). |
 | Constantes | Parámetros de seguridad en `api/src/config/security.ts`; constantes del frontend en `app/config/`. |
 | Reutilización | Lo repetido se extrae a `utils/` o a un componente (`AsyncAction`, `Countdown`, `RemoteList`, `RepeatingTimer`, `FormField`, `RemoteState`, `CodeManager`). |
 | Contratos | Lo intercambiable se programa contra una interfaz (`EmailSender`). |

@@ -1,5 +1,5 @@
 import { BaseDao } from './BaseDao';
-import type { Project, ProjectKind } from '../models/Project';
+import type { NewProject, Project, ProjectKind } from '../models/Project';
 
 interface ProjectRow {
   id: string;
@@ -21,5 +21,19 @@ export class ProjectDao extends BaseDao {
       image: row.image,
       kind: (row.kind === 'repo' ? 'repo' : 'web') satisfies ProjectKind,
     }));
+  }
+
+  count(): Promise<number> {
+    return this.countRows('projects');
+  }
+
+  async create(project: NewProject): Promise<void> {
+    await this.db.query('insert into projects (name, url, image, kind, position) values ($1, $2, $3, $4, $5)', [
+      project.name,
+      project.url,
+      project.image,
+      project.kind,
+      project.position,
+    ]);
   }
 }

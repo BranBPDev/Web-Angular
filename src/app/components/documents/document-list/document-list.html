@@ -1,0 +1,11 @@
+<app-remote-state [source]="source">
+  <div class="document-list">
+    @for (block of blocks(); track block.id) {
+      @if (block.type === 'heading') {
+        <div class="text-subtitle" role="heading" aria-level="2">{{ block.title }}</div>
+      } @else {
+        <app-document-card [block]="block" />
+      }
+    }
+  </div>
+</app-remote-state>

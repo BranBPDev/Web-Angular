@@ -1,0 +1,19 @@
+<div class="document-card">
+  <div class="document-card__header">
+    <div class="text-heading" role="heading" aria-level="3">{{ block().title }}</div>
+
+    <div class="document-card__actions">
+      <a class="btn btn--ghost" [href]="url()" target="_blank" rel="noopener noreferrer">
+        <app-icon name="eye" [size]="16" />Ver
+      </a>
+      <a class="btn btn--ghost" [href]="url()" [attr.download]="downloadName()">
+        <app-icon name="download" [size]="16" />Descargar
+      </a>
+      <button type="button" class="btn btn--ghost" (click)="print()">
+        <app-icon name="printer" [size]="16" />Imprimir
+      </button>
+    </div>
+  </div>
+
+  <iframe class="document-card__preview" [src]="previewUrl()" [title]="block().title"></iframe>
+</div>

@@ -7,6 +7,7 @@ export const APP_ROUTES = {
   verify: '/verify',
   projects: '/projects',
   experience: '/experience',
+  documents: '/documents',
   account: '/account',
   admin: '/admin',
 } as const;

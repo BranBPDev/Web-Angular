@@ -23,14 +23,6 @@
     </button>
   </form>
 
-  <div class="divider">
-    <div class="divider__line"></div>
-    <div class="text-secondary">o</div>
-    <div class="divider__line"></div>
-  </div>
-  <div class="text-secondary text-center">Si tienes abierta tu cuenta de Google con este correo, verifícate al instante:</div>
-  <div #googleButton class="google-button"></div>
-
   <button class="link-button" type="button" (click)="resend()" [disabled]="resendAction.pending() || cooldown.active()">
     {{ cooldown.active() ? 'Reenviar código (' + cooldown.remaining() + ' s)' : 'Reenviar código' }}
   </button>

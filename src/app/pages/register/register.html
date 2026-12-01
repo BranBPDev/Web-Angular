@@ -13,5 +13,14 @@
     </button>
   </form>
 
+  @if (googleAvailable()) {
+    <div class="divider">
+      <div class="divider__line"></div>
+      <div class="text-secondary">o</div>
+      <div class="divider__line"></div>
+    </div>
+  }
+  <div #googleButton class="google-button"></div>
+
   <div class="text-secondary text-center">¿Ya tienes cuenta? <a class="link" routerLink="/login">Inicia sesión</a></div>
 </app-auth-card>

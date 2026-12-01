@@ -1,0 +1,42 @@
+name: Cambiar rol de usuario
+
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: Correo del usuario
+        required: true
+        type: string
+      role:
+        description: Rol
+        required: true
+        type: choice
+        options: [admin, user]
+        default: admin
+
+permissions:
+  contents: read
+
+jobs:
+  set-role:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias de la API
+        working-directory: api
+        run: npm install --no-audit --no-fund --legacy-peer-deps
+
+      - name: Cambiar el rol
+        working-directory: api
+        run: npm run user:role -- "$USER_EMAIL" "$USER_ROLE"
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          USER_EMAIL: ${{ inputs.email }}
+          USER_ROLE: ${{ inputs.role }}
