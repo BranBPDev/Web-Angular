@@ -12,27 +12,39 @@
 
   @if (open()) {
     <div class="user-menu__panel" role="menu">
-      <div class="user-menu__profile">
-        <div class="text-info text-strong text-break">{{ displayName() }}</div>
-        <div class="text-secondary text-break">{{ session.user()?.email }}</div>
-      </div>
+      @if (session.isAuthenticated()) {
+        <div class="user-menu__profile">
+          <div class="text-info text-strong text-break">{{ displayName() }}</div>
+          <div class="text-secondary text-break">{{ session.user()?.email }}</div>
+        </div>
 
-      <div class="separator"></div>
+        <div class="separator"></div>
 
-      <a class="user-menu__item" role="menuitem" routerLink="/account" (click)="close()">
-        <app-icon name="user" [size]="16" />Mi cuenta
-      </a>
-      @if (session.isAdmin()) {
-        <a class="user-menu__item" role="menuitem" routerLink="/admin" (click)="close()">
-          <app-icon name="shield-check" [size]="16" />Administración
+        <a class="user-menu__item" role="menuitem" [routerLink]="profileLink()" (click)="close()">
+          <app-icon name="globe" [size]="16" />Mi perfil
+        </a>
+        <a class="user-menu__item" role="menuitem" routerLink="/account" (click)="close()">
+          <app-icon name="user" [size]="16" />Mi cuenta
+        </a>
+        @if (session.isAdmin()) {
+          <a class="user-menu__item" role="menuitem" routerLink="/admin" (click)="close()">
+            <app-icon name="shield-check" [size]="16" />Administración
+          </a>
+        }
+
+        <div class="separator"></div>
+
+        <button type="button" class="user-menu__item" role="menuitem" (click)="logout()">
+          <app-icon name="log-out" [size]="16" />Cerrar sesión
+        </button>
+      } @else {
+        <a class="user-menu__item" role="menuitem" routerLink="/login" (click)="close()">
+          <app-icon name="log-in" [size]="16" />Iniciar sesión
+        </a>
+        <a class="user-menu__item" role="menuitem" routerLink="/register" (click)="close()">
+          <app-icon name="user-plus" [size]="16" />Registrarse
         </a>
       }
-
-      <div class="separator"></div>
-
-      <button type="button" class="user-menu__item" role="menuitem" (click)="logout()">
-        <app-icon name="log-out" [size]="16" />Cerrar sesión
-      </button>
     </div>
   }
 </div>

@@ -1,10 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NAME_MAX_LENGTH } from '../../../config/app.constants';
 import { AccountManager } from '../../../managers/account.manager';
 import { SessionManager } from '../../../managers/session.manager';
 import { AsyncAction } from '../../../utils/async-action';
+import { profilePath } from '../../../utils/profile-path';
 import { ROLE_LABELS } from '../../../utils/role-labels';
 import { FormField } from '../../form/form-field/form-field';
 import { Badge } from '../../ui/badge/badge';
@@ -14,7 +16,7 @@ import { Panel } from '../../ui/panel/panel';
 /** Datos de la cuenta y edición del nombre. */
 @Component({
   selector: 'app-account-profile',
-  imports: [ReactiveFormsModule, Panel, InfoItem, Badge, FormField],
+  imports: [ReactiveFormsModule, RouterLink, Panel, InfoItem, Badge, FormField],
   templateUrl: './account-profile.html',
 })
 export class AccountProfile {
@@ -25,6 +27,7 @@ export class AccountProfile {
     const user = this.session.user();
     return user ? ROLE_LABELS[user.role] : '';
   });
+  protected readonly profileLink = computed(() => profilePath(this.session.user()?.slug ?? ''));
   protected readonly memberSince = computed(() => {
     const user = this.session.user();
     return user ? new Date(user.createdAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';

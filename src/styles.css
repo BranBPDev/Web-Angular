@@ -62,6 +62,13 @@
   --auth-width: 400px;
 
   /* Carrusel */
+  --color-surface-alt: #eaf3f4;       /* piezas pares del puzle */
+  --knob-w: 60px;                     /* saliente y hueco de las piezas */
+  --knob-h: 34px;
+  --rope-a: #b8925a;                  /* cuerda */
+  --rope-b: #8d6b3b;
+  --rope-ring: #6f7c86;               /* anillas de enganche */
+
   --carousel-card-width: 320px;
   --carousel-gap: var(--space-4);
   --carousel-duration: 0.5s;
@@ -75,6 +82,7 @@
     --color-accent-hover: #7fd8e1;
     --color-bg: #0e1418;
     --color-surface: #172027;
+    --color-surface-alt: #1b2a31;
     --color-border: #2a3640;
     --color-text: #e6edf1;
     --color-text-muted: #93a1ac;
@@ -112,14 +120,16 @@ app-root, app-main-layout, app-auth-card, app-login, app-register, app-verify {
 }
 
 /* Páginas que se muestran dentro del layout principal: sus bloques se separan con un hueco fijo */
-app-home, app-account, app-admin, app-projects, app-experience, app-documents {
+app-home, app-account, app-admin {
   display: flex;
   flex-flow: column nowrap;
   gap: var(--space-6);
   width: 100%;
 }
 
-app-header, app-footer, app-hero, app-document-list, app-document-card, app-panel, app-form-field, app-breadcrumbs, app-remote-state, app-section-header,
+app-header, app-footer, app-hero, app-document-list, app-document-card,
+app-puzzle, app-piece, app-landing-hero, app-landing-cards, app-landing-banner, app-language-list, app-languages-section,
+app-profile-shell, app-profile-overview, app-profile-projects, app-profile-experience, app-profile-languages, app-profile-documents, app-panel, app-form-field, app-breadcrumbs, app-remote-state, app-section-header,
 app-projects-carousel, app-experience-section, app-experience-list, app-experience-item, app-project-list,
 app-account-profile, app-account-password {
   display: flex;
@@ -131,6 +141,17 @@ app-project-card {
   display: flex;
   flex-flow: column nowrap;
   width: 100%;
+}
+
+app-language-card {
+  display: flex;
+  flex-flow: column nowrap;
+}
+
+app-info-card {
+  display: flex;
+  flex-flow: column nowrap;
+  flex: 1 1 220px;
 }
 
 app-info-item {
@@ -521,6 +542,78 @@ app-user-menu, app-icon, app-badge {
 .project-card--horizontal .project-card__action { margin-top: var(--space-2); }
 
 .project-list { display: flex; flex-flow: column nowrap; gap: var(--space-5); width: 100%; }
+
+/* Puzle: las secciones son piezas que encajan. La cuerda se recoge al hacer scroll (ver Puzzle en el código) */
+.piece {
+  --piece-bg: var(--color-surface);
+  position: relative;
+  top: var(--gap, 0px);
+  display: flex;
+  flex-flow: column nowrap;
+  width: 100%;
+  background: var(--piece-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+app-puzzle > :nth-child(even) .piece { --piece-bg: var(--color-surface-alt); }
+app-puzzle > :not(:first-child) .piece { margin-top: -1px; }
+
+.piece__body { display: flex; flex-flow: column nowrap; justify-content: center; gap: var(--space-5); min-height: 40vh; padding: var(--space-6) var(--space-5); }
+app-puzzle > :not(:first-child) .piece__body { padding-top: calc(var(--space-6) + var(--knob-h)); }
+
+.piece__socket, .piece__knob { position: absolute; left: 50%; display: flex; width: var(--knob-w); height: var(--knob-h); margin-left: calc(var(--knob-w) / -2); }
+.piece__socket { top: -1px; z-index: 1; }
+.piece__knob { top: 100%; z-index: 2; }
+.piece__shape { display: block; }
+.piece__shape-fill { fill: var(--piece-bg); stroke: none; }
+.piece__socket .piece__shape-fill { fill: var(--color-bg); }
+.piece__shape-line { fill: none; stroke: var(--color-border); stroke-width: 1; }
+
+app-puzzle > :first-child .piece__socket, app-puzzle > :first-child .piece__rope { display: none; }
+app-puzzle > :last-child .piece__knob { display: none; }
+
+/* Cuerda entre el saliente de la pieza anterior y el hueco de esta: su largo es la separación actual */
+.piece__rope {
+  position: absolute;
+  top: calc(var(--knob-h) - var(--gap, 0px));
+  left: 50%;
+  z-index: 3;
+  width: 6px;
+  height: var(--gap, 0px);
+  margin-left: -3px;
+  background: repeating-linear-gradient(135deg, var(--rope-a) 0 3px, var(--rope-b) 3px 6px);
+  border-radius: 3px;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+.piece__rope::before, .piece__rope::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--rope-ring);
+  border-radius: var(--radius-pill);
+  transform: translate(-50%, -50%);
+}
+.piece__rope::before { top: 0; }
+.piece__rope::after { top: 100%; }
+.piece--joined .piece__rope { opacity: 0; }
+
+/* Página de inicio y tarjetas informativas */
+.landing-hero { display: flex; flex-flow: column nowrap; align-items: center; gap: var(--space-4); }
+.landing-hero__text, .landing-banner__text { max-width: 640px; }
+.landing-hero__actions { display: flex; flex-flow: row wrap; align-items: center; justify-content: center; gap: var(--space-3); margin-top: var(--space-3); }
+.landing-banner { display: flex; flex-flow: column nowrap; align-items: center; gap: var(--space-3); }
+
+.card-row { display: flex; flex-flow: row wrap; gap: var(--space-4); width: 100%; }
+.info-card { display: flex; flex-flow: column nowrap; align-items: flex-start; flex: 1 1 auto; gap: var(--space-2); padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.info-card__icon { display: flex; flex-flow: row nowrap; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: var(--space-1); color: var(--color-primary); background: var(--color-primary-soft); border-radius: var(--radius-pill); }
+
+/* Idiomas y estado vacío */
+.language-list { display: flex; flex-flow: row wrap; gap: var(--space-4); width: 100%; }
+.language-card { display: flex; flex-flow: column nowrap; align-items: flex-start; flex: 1 1 200px; gap: var(--space-2); padding: var(--space-4) var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.empty-state { display: flex; flex-flow: column nowrap; align-items: center; gap: var(--space-3); text-align: center; }
 
 /* Documentos: título, acciones y vista previa del archivo */
 .document-list { display: flex; flex-flow: column nowrap; gap: var(--space-5); width: 100%; }

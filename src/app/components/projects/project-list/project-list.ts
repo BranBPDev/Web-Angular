@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { ProjectManager } from '../../../managers/project.manager';
-import { ProjectCard } from '../../home/project-card/project-card';
+import { ProfileManager } from '../../../managers/profile.manager';
+import { ProjectCard } from '../../profile/project-card/project-card';
 import { RemoteState } from '../../ui/remote-state/remote-state';
 
 /** Listado de proyectos con una tarjeta por fila a todo el ancho. */
@@ -10,11 +10,7 @@ import { RemoteState } from '../../ui/remote-state/remote-state';
   templateUrl: './project-list.html',
 })
 export class ProjectList {
-  private readonly manager = inject(ProjectManager);
-  protected readonly source = this.manager.list;
-  protected readonly projects = this.manager.list.items;
-
-  constructor() {
-    void this.manager.list.load();
-  }
+  private readonly profiles = inject(ProfileManager);
+  protected readonly source = this.profiles.projectsState;
+  protected readonly projects = this.profiles.projects;
 }

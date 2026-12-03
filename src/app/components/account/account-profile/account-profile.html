@@ -1,6 +1,7 @@
 <app-panel heading="Datos de la cuenta">
   <div class="info-list">
     <app-info-item label="Correo">{{ session.user()?.email }}</app-info-item>
+    <app-info-item label="Tu dirección"><a class="link" [routerLink]="profileLink()">branbp.com{{ profileLink() }}</a></app-info-item>
     <app-info-item label="Rol">
       <app-badge [variant]="session.isAdmin() ? 'admin' : 'neutral'">{{ roleLabel() }}</app-badge>
     </app-info-item>

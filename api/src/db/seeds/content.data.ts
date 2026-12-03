@@ -1,5 +1,8 @@
 import type { NewDocumentBlock } from '../../models/DocumentBlock';
 import type { NewExperience } from '../../models/Experience';
+import type { NewLandingSection } from '../../models/Landing';
+import type { NewLanguage } from '../../models/Language';
+import type { NewProfileSection } from '../../models/ProfileSection';
 import type { NewProject } from '../../models/Project';
 
 export const PROJECTS_SEED: readonly NewProject[] = [
@@ -63,4 +66,62 @@ export const EXPERIENCE_SEED: readonly NewExperience[] = [
 
 export const DOCUMENTS_SEED: readonly NewDocumentBlock[] = [
   { type: 'file', title: 'Currículum', fileUrl: '/documents/curriculum.pdf', position: 1 },
+];
+
+export const LANGUAGES_SEED: readonly NewLanguage[] = [
+  { name: 'Castellano', level: 'Nativo', position: 1 },
+  { name: 'Gallego', level: 'CELGA C4', position: 2 },
+  { name: 'Inglés', level: 'B1', position: 3 },
+];
+
+/** Secciones de la página principal del perfil del propietario, en orden. */
+export const PROFILE_SECTIONS_SEED: readonly NewProfileSection[] = [
+  { type: 'projects', position: 1 },
+  { type: 'experience', position: 2 },
+  { type: 'languages', position: 3 },
+];
+
+/** Contenido de la página de inicio. */
+export const LANDING_SEED: readonly NewLandingSection[] = [
+  {
+    type: 'hero',
+    eyebrow: 'Tu búsqueda de empleo, en un solo sitio',
+    title: 'Tu portfolio profesional con dirección propia',
+    subtitle:
+      'Reúne tu currículum, tus proyectos, tu experiencia y tus idiomas en una página que puedes compartir con cualquier empresa. Y muy pronto, una inteligencia artificial la montará por ti.',
+    position: 1,
+    items: [],
+  },
+  {
+    type: 'steps',
+    eyebrow: 'Cómo funciona',
+    title: 'De tu currículum a tu perfil, sin esfuerzo',
+    subtitle: null,
+    position: 2,
+    items: [
+      { icon: 'user', title: 'Crea tu cuenta', text: 'Regístrate con tu correo o con Google y recibe tu dirección propia: branbp.com/u/tu-nombre.', tag: null, position: 1 },
+      { icon: 'file-text', title: 'Cuéntanos quién eres', text: 'Aporta tu currículum y enlaza tu LinkedIn o InfoJobs. La IA preparará las secciones de tu perfil.', tag: 'Próximamente', position: 2 },
+      { icon: 'search', title: 'Deja que busque por ti', text: 'Un asistente contactará con las empresas que encajan con el tipo de trabajo que buscas.', tag: 'Próximamente', position: 3 },
+    ],
+  },
+  {
+    type: 'features',
+    eyebrow: 'Para candidatos',
+    title: 'Pensado para quien busca trabajo',
+    subtitle: null,
+    position: 3,
+    items: [
+      { icon: 'globe', title: 'Una dirección propia', text: 'Tu perfil público, listo para compartir en tu currículum, en tu firma o en tus mensajes.', tag: null, position: 1 },
+      { icon: 'shield-check', title: 'Tus datos, protegidos', text: 'Contraseñas cifradas, verificación por correo y acceso seguro con Google.', tag: null, position: 2 },
+      { icon: 'briefcase', title: 'Ofertas que encajan', text: 'Las empresas de la plataforma serán las primeras en las que buscaremos por ti.', tag: 'Próximamente', position: 3 },
+    ],
+  },
+  {
+    type: 'banner',
+    eyebrow: 'Para empresas · Próximamente',
+    title: 'Publica tus ofertas y llega a candidatos que ya encajan',
+    subtitle: 'Las empresas podrán publicar sus ofertas directamente aquí, para que los candidatos y nuestro asistente las encuentren primero.',
+    position: 4,
+    items: [],
+  },
 ];

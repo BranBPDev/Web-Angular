@@ -1,28 +1,57 @@
 import type { DocumentDao } from '../../daos/DocumentDao';
 import type { ExperienceDao } from '../../daos/ExperienceDao';
+import type { LandingDao } from '../../daos/LandingDao';
+import type { LanguageDao } from '../../daos/LanguageDao';
+import type { ProfileSectionDao } from '../../daos/ProfileSectionDao';
 import type { ProjectDao } from '../../daos/ProjectDao';
-import { DOCUMENTS_SEED, EXPERIENCE_SEED, PROJECTS_SEED } from './content.data';
+import type { UserDao } from '../../daos/UserDao';
+import {
+  DOCUMENTS_SEED,
+  EXPERIENCE_SEED,
+  LANDING_SEED,
+  LANGUAGES_SEED,
+  PROFILE_SECTIONS_SEED,
+  PROJECTS_SEED,
+} from './content.data';
+import { findOwner } from './owner';
 
-/** Datos iniciales de la web. Solo se insertan en las tablas vacías: nunca pisan lo ya existente. */
+/**
+ * Datos iniciales. Solo se insertan donde no hay nada: nunca pisan lo ya existente.
+ * El contenido de perfil se asigna al propietario de la web; el resto de usuarios empiezan sin contenido.
+ */
 export class ContentSeed {
   constructor(
+    private readonly users: UserDao,
     private readonly projects: ProjectDao,
     private readonly experiences: ExperienceDao,
     private readonly documents: DocumentDao,
+    private readonly languages: LanguageDao,
+    private readonly sections: ProfileSectionDao,
+    private readonly landing: LandingDao,
   ) {}
 
   async run(log: (message: string) => void = () => undefined): Promise<void> {
-    if ((await this.projects.count()) === 0) {
-      for (const project of PROJECTS_SEED) await this.projects.create(project);
-      log(`Proyectos iniciales: ${PROJECTS_SEED.length}`);
+    if ((await this.landing.count()) === 0) {
+      for (const section of LANDING_SEED) await this.landing.create(section);
+      log(`Secciones de la página de inicio: ${LANDING_SEED.length}`);
     }
-    if ((await this.experiences.count()) === 0) {
-      for (const experience of EXPERIENCE_SEED) await this.experiences.create(experience);
-      log(`Experiencias iniciales: ${EXPERIENCE_SEED.length}`);
+
+    const owner = await findOwner(this.users);
+    if (!owner) {
+      log('Todavía no hay usuario propietario: se omiten los datos de su perfil.');
+      return;
     }
-    if ((await this.documents.count()) === 0) {
-      for (const block of DOCUMENTS_SEED) await this.documents.create(block);
-      log(`Documentos iniciales: ${DOCUMENTS_SEED.length}`);
-    }
+
+    // El contenido que existía antes de que hubiera perfiles pasa a ser del propietario.
+    await this.projects.claimOrphans(owner.id);
+    await this.experiences.claimOrphans(owner.id);
+    await this.documents.claimOrphans(owner.id);
+
+    if ((await this.projects.countByUser(owner.id)) === 0) for (const item of PROJECTS_SEED) await this.projects.create(owner.id, item);
+    if ((await this.experiences.countByUser(owner.id)) === 0) for (const item of EXPERIENCE_SEED) await this.experiences.create(owner.id, item);
+    if ((await this.documents.countByUser(owner.id)) === 0) for (const item of DOCUMENTS_SEED) await this.documents.create(owner.id, item);
+    if ((await this.languages.countByUser(owner.id)) === 0) for (const item of LANGUAGES_SEED) await this.languages.create(owner.id, item);
+    if ((await this.sections.countByUser(owner.id)) === 0) for (const item of PROFILE_SECTIONS_SEED) await this.sections.create(owner.id, item);
+    log(`Perfil del propietario al día: ${owner.email}`);
   }
 }

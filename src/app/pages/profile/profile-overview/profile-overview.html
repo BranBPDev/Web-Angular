@@ -1,0 +1,12 @@
+<app-puzzle>
+  @for (type of sections(); track type) {
+    <ng-container [ngComponentOutlet]="components[type]" />
+  } @empty {
+    <app-piece>
+      <div class="empty-state">
+        <div class="text-subtitle" role="heading" aria-level="1">Este perfil todavía no tiene contenido</div>
+        <div class="text-secondary">Cuando se añadan proyectos, experiencia o idiomas aparecerán aquí.</div>
+      </div>
+    </app-piece>
+  }
+</app-puzzle>

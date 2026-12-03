@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { NAV_ITEMS } from '../../../config/nav.config';
+import { NavManager } from '../../../managers/nav.manager';
 import { UserMenu } from '../user-menu/user-menu';
 
 /** Cabecera fija. Incluye un separador del mismo alto para que el contenido empiece justo debajo. */
@@ -10,5 +10,5 @@ import { UserMenu } from '../user-menu/user-menu';
   templateUrl: './header.html',
 })
 export class AppHeader {
-  protected readonly navItems = NAV_ITEMS;
+  protected readonly nav = inject(NavManager);
 }

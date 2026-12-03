@@ -11,7 +11,7 @@
     </div>
 
     <div class="header__nav">
-      @for (item of navItems; track item.path) {
+      @for (item of nav.items(); track item.path) {
         <a class="header__link" [routerLink]="item.path" routerLinkActive="header__link--active">{{ item.label }}</a>
       }
     </div>

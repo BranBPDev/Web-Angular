@@ -1,3 +1,7 @@
-@for (section of sections; track section.id) {
-  <ng-container [ngComponentOutlet]="section.component" />
-}
+<app-remote-state [source]="source">
+  <app-puzzle>
+    @for (section of sections(); track section.id) {
+      <ng-container [ngComponentOutlet]="components[section.type]" [ngComponentOutletInputs]="{ section: section }" />
+    }
+  </app-puzzle>
+</app-remote-state>

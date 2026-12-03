@@ -14,8 +14,8 @@ PostgreSQL en Neon, gestionado desde el código: modelos, DAOs, migraciones y da
 
 | Pieza | Carpeta (`api/src`) | Responsabilidad |
 |---|---|---|
-| Modelos | `models/` | Un objeto por entidad (`User`, `Project`, `Experience`, `DocumentBlock`, `VerificationCode`) y sus tipos de alta (`NewProject`…) |
-| DAOs | `daos/` | Leen y escriben los modelos: `UserDao`, `ProjectDao`, `ExperienceDao`, `DocumentDao`, `VerificationCodeDao` |
+| Modelos | `models/` | Un objeto por entidad y sus tipos de alta (`NewProject`…) |
+| DAOs | `daos/` | Leen y escriben los modelos |
 | Conexión | `db/Database.ts` | Cliente de Neon |
 | Migraciones | `db/migrations/` | Una clase por cambio de estructura o de datos |
 | Datos iniciales | `db/seeds/` | Objetos tipados que se insertan con los DAOs |
@@ -36,31 +36,37 @@ Cada migración es una clase que implementa `Migration` (`id`, `description` y `
 | `M004Content` | Proyectos y experiencia laboral |
 | `M005GoogleAuth` | Cuentas de Google (sin contraseña) |
 | `M006Documents` | Bloques de documentos |
-| `M007ExperienceOrder` | Datos: experiencia en orden cronológico (usa `ExperienceDao`) |
+| `M007ExperienceOrder` | Datos: experiencia en orden cronológico |
+| `M008UserSlug` | Dirección propia de cada usuario |
+| `M009ContentOwnership` | Proyectos, experiencia y documentos pasan a pertenecer a un usuario |
+| `M010Languages` | Idiomas |
+| `M011ProfileSections` | Secciones de la página principal de cada perfil |
+| `M012Landing` | Contenido de la página de inicio |
+| `M013BackfillSlugs` | Datos: direcciones para los usuarios que ya existían |
 
 Son idempotentes, así que funcionan igual en una base nueva y en una ya existente.
-Para un cambio nuevo se crea una clase `M008…` y se añade al final de la lista.
+Para un cambio nuevo se crea una clase `M014…` y se añade al final de la lista.
 
 ---
 
 ## Datos iniciales
 
-`db/seeds/content.data.ts` define los proyectos, la experiencia y los documentos como objetos tipados.
-`ContentSeed` los inserta con los DAOs, solo si la tabla está vacía: nunca pisa datos ya existentes.
+`db/seeds/content.data.ts` define los datos como objetos tipados y `ContentSeed` los inserta con los DAOs, solo donde no hay
+nada. El contenido de perfil se asigna al propietario (ver [Perfiles](perfiles.md)).
 
 ---
 
 ## Cuándo se aplica
 
 `npm run db:migrate` ejecuta las migraciones y los datos iniciales. El workflow de la API lo lanza solo en cada
-despliegue, antes de publicar el Worker, con el secreto `NEON_DATABASE_URL`. No hay que entrar en Neon a ejecutar nada.
+despliegue, antes de publicar el Worker, con el secreto `NEON_DATABASE_URL`.
 
 ---
 
 ## Administradores
 
-Los administradores solo se crean fuera de la web. El workflow **Cambiar rol de usuario** (GitHub, pestaña Actions,
-Run workflow) pide el correo y el rol (`admin` o `user`) y ejecuta `npm run user:role`, que usa `UserDao.updateRole`.
+El workflow **Cambiar rol de usuario** (GitHub, pestaña Actions, Run workflow) pide el correo y el rol (`admin` o `user`) y
+ejecuta `npm run user:role`, que usa `UserDao.updateRole`.
 
 ---
 
@@ -68,9 +74,14 @@ Run workflow) pide el correo y el rol (`admin` o `user`) y ejecuta `npm run user
 
 | Tabla | Modelo | Contenido |
 |---|---|---|
-| `users` | `User` | Correo, nombre, hash de contraseña (nulo en cuentas de Google), `google_sub`, rol y verificación |
-| `verification_codes` | `VerificationCode` | Códigos enviados por correo, por finalidad (`email_verification`, `password_change`) |
-| `projects` | `Project` | Nombre, enlace, imagen, tipo (`web` o `repo`), posición y visibilidad |
-| `experiences` | `Experience` | Título, puesto, localidad, descripción, fechas, precisión de fechas, imagen, posición y visibilidad |
-| `document_blocks` | `DocumentBlock` | Títulos y archivos de la página de documentos |
+| `users` | `User` | Correo, `slug`, nombre, hash de contraseña (nulo en cuentas de Google), `google_sub`, rol y verificación |
+| `verification_codes` | `VerificationCode` | Códigos enviados por correo, por finalidad |
+| `projects` | `Project` | Proyectos de un usuario (`user_id`) |
+| `experiences` | `Experience` | Experiencia de un usuario (`user_id`) |
+| `languages` | `Language` | Idiomas de un usuario (`user_id`) |
+| `document_blocks` | `DocumentBlock` | Títulos y archivos de un usuario (`user_id`) |
+| `profile_sections` | `ProfileSectionType` | Secciones de la página principal de un usuario, con orden y visibilidad |
+| `landing_sections` y `landing_items` | `LandingSection`, `LandingItem` | Contenido de la página de inicio |
 | `schema_migrations` | — | Migraciones aplicadas |
+
+Todas las tablas de contenido tienen `position` (orden) y `visible`.

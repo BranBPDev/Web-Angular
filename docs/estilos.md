@@ -34,6 +34,7 @@ Sistema de diseño de `src/styles.css`, el único archivo de estilos de la web.
 | `--radius-sm`, `--radius-md`, `--radius-pill`, `--shadow-card`, `--transition` | Forma y movimiento |
 | `--header-height`, `--content-width`, `--auth-width` | Medidas de estructura |
 | `--carousel-card-width`, `--carousel-gap`, `--carousel-duration` | Medidas y velocidad del carrusel |
+| `--color-surface-alt`, `--knob-w`, `--knob-h`, `--rope-a`, `--rope-b`, `--rope-ring` | Piezas del puzle y cuerda (ver [Puzle](puzle.md)) |
 
 ---
 
@@ -71,5 +72,5 @@ Sistema de diseño de `src/styles.css`, el único archivo de estilos de la web.
 | 5 | Autenticación |
 | 6 | Formularios |
 | 7 | Botones y enlaces |
-| 8 | Contenido (carrusel, tarjetas de proyecto, experiencia, paneles, insignias) |
+| 8 | Contenido (puzle, inicio, carrusel, tarjetas, experiencia, idiomas, documentos, paneles, insignias) |
 | 9 | Responsive |

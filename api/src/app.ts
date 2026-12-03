@@ -3,7 +3,8 @@ import { SECURITY } from './config/security';
 import { AccountController } from './controllers/AccountController';
 import { AdminController } from './controllers/AdminController';
 import { AuthController } from './controllers/AuthController';
-import { ContentController } from './controllers/ContentController';
+import { LandingController } from './controllers/LandingController';
+import { ProfileController } from './controllers/ProfileController';
 import { SystemController } from './controllers/SystemController';
 import { Authorizer } from './core/Authorizer';
 import { BearerAuth } from './core/BearerAuth';
@@ -13,6 +14,9 @@ import { jsonResponse, withHeaders } from './core/http';
 import { Router } from './core/Router';
 import { DocumentDao } from './daos/DocumentDao';
 import { ExperienceDao } from './daos/ExperienceDao';
+import { LandingDao } from './daos/LandingDao';
+import { LanguageDao } from './daos/LanguageDao';
+import { ProfileSectionDao } from './daos/ProfileSectionDao';
 import { ProjectDao } from './daos/ProjectDao';
 import { UserDao } from './daos/UserDao';
 import { VerificationCodeDao } from './daos/VerificationCodeDao';
@@ -20,10 +24,12 @@ import { Database } from './db/Database';
 import { AccountManager } from './managers/AccountManager';
 import { AuthManager } from './managers/AuthManager';
 import { CodeManager } from './managers/CodeManager';
-import { ContentManager } from './managers/ContentManager';
 import { ResendEmailSender } from './managers/EmailSender';
 import { EmailTemplates } from './managers/EmailTemplates';
 import { GoogleIdentityVerifier } from './managers/GoogleIdentityVerifier';
+import { LandingManager } from './managers/LandingManager';
+import { ProfileManager } from './managers/ProfileManager';
+import { SlugManager } from './managers/SlugManager';
 import { CodeHasher } from './utils/CodeHasher';
 import { Hmac } from './utils/Hmac';
 import { JwtService } from './utils/JwtService';
@@ -39,38 +45,48 @@ export class App {
     const googleClientId = env.GOOGLE_CLIENT_ID ?? '';
     const hmac = new Hmac(env.JWT_SECRET);
     const jwt = new JwtService(hmac, SECURITY.SESSION_TTL_SECONDS);
-    const users = new UserDao(db);
     const bearer = new BearerAuth(jwt);
 
+    // Acceso a datos
+    const users = new UserDao(db);
+    const projects = new ProjectDao(db);
+    const experiences = new ExperienceDao(db);
+    const languages = new LanguageDao(db);
+    const documents = new DocumentDao(db);
+    const sections = new ProfileSectionDao(db);
+
+    // Lógica
     const passwords = new PasswordHasher();
     const codes = new CodeManager(new VerificationCodeDao(db), new CodeHasher(hmac));
     const mailer = new ResendEmailSender(env.RESEND_API_KEY, env.EMAIL_FROM);
     const templates = new EmailTemplates(env.SITE_URL);
     const authorizer = new Authorizer(bearer, users);
-
-    const authManager = new AuthManager(users, passwords, codes, jwt, mailer, templates, new GoogleIdentityVerifier(googleClientId));
+    const authManager = new AuthManager(users, passwords, codes, jwt, mailer, templates, new GoogleIdentityVerifier(googleClientId), new SlugManager(users));
     const accountManager = new AccountManager(users, passwords, codes, mailer, templates);
+    const profileManager = new ProfileManager(users, projects, experiences, languages, documents, sections);
+    const landingManager = new LandingManager(new LandingDao(db));
 
+    // HTTP
     const auth = new AuthController(authManager, bearer);
     const account = new AccountController(authorizer, accountManager);
     const admin = new AdminController(authorizer);
-    const content = new ContentController(new ContentManager(new ProjectDao(db), new ExperienceDao(db), new DocumentDao(db)));
+    const profile = new ProfileController(profileManager);
+    const landing = new LandingController(landingManager);
     const system = new SystemController(googleClientId);
 
     this.cors = new Cors(env.ALLOWED_ORIGINS);
     this.router
       .get('/api/health', system.health)
       .get('/api/config', system.config)
-      .get('/api/projects', content.projects)
-      .get('/api/experience', content.experience)
-      .get('/api/documents', content.documents)
+      .get('/api/landing', landing.sections)
+      .get('/api/profiles/:slug', profile.show)
       .post('/api/auth/register', auth.register)
       .post('/api/auth/resend', auth.resend)
       .post('/api/auth/verify', auth.verify)
-      .post('/api/auth/login', auth.login)
       .post('/api/auth/verify/google', auth.verifyWithGoogle)
       .post('/api/auth/google/login', auth.googleLogin)
       .post('/api/auth/google/register', auth.googleRegister)
+      .post('/api/auth/login', auth.login)
       .get('/api/auth/me', auth.me)
       .post('/api/account/name', account.updateName)
       .post('/api/account/password/request', account.requestPasswordChange)

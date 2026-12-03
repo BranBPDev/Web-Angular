@@ -1,0 +1,11 @@
+<app-piece>
+  <div class="landing-banner">
+    @if (section().eyebrow) {
+      <div class="text-label">{{ section().eyebrow }}</div>
+    }
+    <div class="text-subtitle text-center" role="heading" aria-level="2">{{ section().title }}</div>
+    @if (section().subtitle) {
+      <div class="text-info text-center landing-banner__text">{{ section().subtitle }}</div>
+    }
+  </div>
+</app-piece>

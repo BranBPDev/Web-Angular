@@ -56,6 +56,7 @@ Los formularios de login y de registro tienen un botón de Google.
 | Iniciar sesión con Google | `POST /api/auth/google/login` | Solo entra si ya existe una cuenta con ese correo. Si no existe, devuelve un error indicando que se registre primero |
 
 El servidor valida el ID token con Google y guarda el identificador de la cuenta (`google_sub`) al crear o vincular la cuenta.
+Cada cuenta nueva recibe su dirección propia (`slug`) a partir de su nombre o de su correo.
 Las cuentas de Google no tienen contraseña, por lo que no muestran la opción de cambiarla en `/account`.
 
 ---
@@ -92,9 +93,8 @@ Hay dos roles: `user` (usuario común, el valor por defecto) y `admin`.
 |---|---|---|---|
 | GET | `/api/health` | Público | Estado de la API |
 | GET | `/api/config` | Público | Client ID de Google |
-| GET | `/api/projects` | Público | Proyectos (ver [Contenido](contenido.md)) |
-| GET | `/api/experience` | Público | Experiencia laboral (ver [Contenido](contenido.md)) |
-| GET | `/api/documents` | Público | Documentos (ver [Contenido](contenido.md)) |
+| GET | `/api/landing` | Público | Contenido de la página de inicio |
+| GET | `/api/profiles/<slug>` | Público | Perfil de un usuario (ver [Perfiles](perfiles.md)) |
 | POST | `/api/auth/register` | Público | Crear cuenta y enviar código |
 | POST | `/api/auth/resend` | Público | Reenviar código de verificación |
 | POST | `/api/auth/verify` | Público | Verificar con código |

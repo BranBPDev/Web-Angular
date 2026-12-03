@@ -1,0 +1,20 @@
+<app-piece>
+  <div class="landing-hero">
+    @if (section().eyebrow) {
+      <div class="text-label">{{ section().eyebrow }}</div>
+    }
+    <div class="text-title text-center" role="heading" aria-level="1">{{ section().title }}</div>
+    @if (section().subtitle) {
+      <div class="text-info text-center landing-hero__text">{{ section().subtitle }}</div>
+    }
+
+    <div class="landing-hero__actions">
+      @if (session.isAuthenticated()) {
+        <a class="btn" [routerLink]="profileLink()">Ver mi perfil</a>
+      } @else {
+        <a class="btn" routerLink="/register">Crear cuenta</a>
+        <a class="btn btn--ghost" routerLink="/login">Iniciar sesión</a>
+      }
+    </div>
+  </div>
+</app-piece>

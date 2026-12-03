@@ -1,0 +1,14 @@
+<app-piece>
+  <div class="section">
+    <app-section-header [eyebrow]="section().eyebrow ?? ''" [heading]="section().title" />
+    @if (section().subtitle) {
+      <div class="text-info">{{ section().subtitle }}</div>
+    }
+
+    <div class="card-row">
+      @for (item of section().items; track item.id) {
+        <app-info-card [icon]="item.icon" [heading]="item.title" [text]="item.text" [tag]="item.tag" />
+      }
+    </div>
+  </div>
+</app-piece>

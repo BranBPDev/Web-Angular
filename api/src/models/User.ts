@@ -3,6 +3,8 @@ import type { UserRole } from './Role';
 export interface User {
   id: string;
   email: string;
+  /** Dirección propia del usuario: /u/<slug>. */
+  slug: string;
   name: string | null;
   /** Nulo en las cuentas creadas con Google (no tienen contraseña). */
   passwordHash: string | null;
@@ -16,6 +18,7 @@ export interface User {
 export interface PublicUser {
   id: string;
   email: string;
+  slug: string;
   name: string | null;
   role: UserRole;
   hasPassword: boolean;
@@ -26,6 +29,7 @@ export interface PublicUser {
 export const toPublicUser = (user: User): PublicUser => ({
   id: user.id,
   email: user.email,
+  slug: user.slug,
   name: user.name,
   role: user.role,
   hasPassword: user.passwordHash !== null,

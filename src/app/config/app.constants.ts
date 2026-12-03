@@ -5,9 +5,6 @@ export const APP_ROUTES = {
   login: '/login',
   register: '/register',
   verify: '/verify',
-  projects: '/projects',
-  experience: '/experience',
-  documents: '/documents',
   account: '/account',
   admin: '/admin',
 } as const;
@@ -29,4 +26,12 @@ export const CAROUSEL = {
   autoplayMs: 5000, // cada cuánto avanza solo
   swipePx: 40, // desplazamiento mínimo para considerar un deslizamiento
   fallbackMs: 900, // por si el navegador no avisa del fin de la animación
+} as const;
+
+/** Efecto de las piezas del puzle: separación inicial entre piezas y tramo de scroll en el que se juntan. */
+export const PUZZLE = {
+  maxGap: 140, // separación máxima entre dos piezas (px)
+  maxGapViewport: 0.2, // y como mucho este porcentaje del alto de la pantalla
+  startAt: 0.95, // la pieza empieza a acercarse cuando su borde superior está al 95 % del alto de pantalla
+  joinedAt: 0.6, // y queda encajada cuando llega al 60 %
 } as const;

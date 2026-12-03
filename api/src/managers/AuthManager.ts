@@ -8,6 +8,7 @@ import type { CodeManager } from './CodeManager';
 import type { EmailSender } from './EmailSender';
 import type { EmailTemplates } from './EmailTemplates';
 import type { GoogleIdentityVerifier } from './GoogleIdentityVerifier';
+import type { SlugManager } from './SlugManager';
 
 export interface Session {
   token: string;
@@ -23,6 +24,7 @@ export class AuthManager {
     private readonly mailer: EmailSender,
     private readonly templates: EmailTemplates,
     private readonly google: GoogleIdentityVerifier,
+    private readonly slugs: SlugManager,
   ) {}
 
   async register(email: string, password: string): Promise<void> {
@@ -33,7 +35,7 @@ export class AuthManager {
     if (user) {
       await this.users.updatePasswordHash(user.id, passwordHash); // registro previo sin verificar
     } else {
-      user = await this.users.create(email, passwordHash);
+      user = await this.users.create(email, passwordHash, await this.slugs.generate(email.split('@')[0] ?? 'usuario'));
     }
     await this.sendVerificationCode(user);
   }
@@ -82,7 +84,8 @@ export class AuthManager {
     if (await this.users.findByEmail(identity.email)) {
       throw HttpError.conflict('EMAIL_TAKEN', 'Esta cuenta ya está registrada. Inicia sesión.');
     }
-    return this.createSession(await this.users.createWithGoogle(identity.email, identity.name, identity.sub));
+    const slug = await this.slugs.generate(identity.name ?? identity.email.split('@')[0] ?? 'usuario');
+    return this.createSession(await this.users.createWithGoogle(identity.email, identity.name, identity.sub, slug));
   }
 
   /** Acceso con Google: solo si ya existe una cuenta con ese correo. */

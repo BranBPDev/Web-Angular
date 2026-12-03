@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ExperienceManager } from '../../../managers/experience.manager';
+import { ProfileManager } from '../../../managers/profile.manager';
 import { RemoteState } from '../../ui/remote-state/remote-state';
 import { ExperienceItem } from '../experience-item/experience-item';
 
@@ -10,11 +10,7 @@ import { ExperienceItem } from '../experience-item/experience-item';
   templateUrl: './experience-list.html',
 })
 export class ExperienceList {
-  private readonly manager = inject(ExperienceManager);
-  protected readonly source = this.manager.list;
-  protected readonly items = this.manager.list.items;
-
-  constructor() {
-    void this.manager.list.load();
-  }
+  private readonly profiles = inject(ProfileManager);
+  protected readonly source = this.profiles.experienceState;
+  protected readonly items = this.profiles.experience;
 }

@@ -1,0 +1,7 @@
+<app-remote-state [source]="source">
+  <div class="language-list">
+    @for (language of languages(); track language.id) {
+      <app-language-card [language]="language" />
+    }
+  </div>
+</app-remote-state>

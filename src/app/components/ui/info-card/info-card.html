@@ -1,0 +1,8 @@
+<div class="info-card">
+  <div class="info-card__icon"><app-icon [name]="iconName()" [size]="22" /></div>
+  <div class="text-heading" role="heading" aria-level="3">{{ heading() }}</div>
+  <div class="text-secondary">{{ text() }}</div>
+  @if (tag()) {
+    <app-badge variant="neutral">{{ tag() }}</app-badge>
+  }
+</div>

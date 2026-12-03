@@ -1,25 +1,23 @@
-import { Routes } from '@angular/router';
+import { ActivatedRouteSnapshot, Routes } from '@angular/router';
 import { adminGuard, authGuard, guestGuard } from './guards/auth.guard';
 import { MainLayout } from './layouts/main-layout/main-layout';
 
 /**
  * Todas las rutas de la web en un único sitio. La URL refleja la jerarquía.
- *   /                  portada
- *   /projects          proyectos            (detalle: /projects/<nombre>, como hija de 'projects')
- *   /experience        experiencia laboral
- *   /documents         documentos (currículum…)
- *   /account           cuenta del usuario
- *   /admin             administración
- *   /login  /register  /verify              acceso (sin cabecera ni pie)
+ *   /                         inicio de la plataforma (público)
+ *   /u/<usuario>              perfil público de un usuario
+ *   /u/<usuario>/projects     sus proyectos      (y /experience, /languages, /documents)
+ *   /account                  cuenta del usuario (con sesión)
+ *   /admin                    administración     (administradores)
+ *   /login  /register  /verify    acceso (sin cabecera ni pie)
  *
- * Las páginas con sesión cuelgan de MainLayout, que aporta cabecera, migas de pan y pie una sola vez.
+ * Las páginas cuelgan de MainLayout, que aporta cabecera, migas de pan y pie una sola vez.
  * Las migas de pan se generan solas a partir de `data.breadcrumb` de cada ruta: una ruta sin ese dato no aparece.
  */
 export const routes: Routes = [
   {
     path: '',
     component: MainLayout,
-    canActivate: [authGuard],
     data: { breadcrumb: 'Inicio' },
     children: [
       {
@@ -29,34 +27,54 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/home/home').then((m) => m.Home),
       },
       {
-        path: 'projects',
-        title: 'Proyectos · branbp.com',
-        data: { breadcrumb: 'Proyectos' },
-        loadComponent: () => import('./pages/projects/projects').then((m) => m.ProjectsPage),
-      },
-      {
-        path: 'experience',
-        title: 'Experiencia · branbp.com',
-        data: { breadcrumb: 'Experiencia' },
-        loadComponent: () => import('./pages/experience/experience').then((m) => m.ExperiencePage),
-      },
-      {
-        path: 'documents',
-        title: 'Documentos · branbp.com',
-        data: { breadcrumb: 'Documentos' },
-        loadComponent: () => import('./pages/documents/documents').then((m) => m.DocumentsPage),
+        path: 'u/:slug',
+        data: { breadcrumb: (route: ActivatedRouteSnapshot) => route.params['slug'] },
+        loadComponent: () => import('./pages/profile/profile-shell/profile-shell').then((m) => m.ProfileShell),
+        children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            title: 'Perfil · branbp.com',
+            loadComponent: () => import('./pages/profile/profile-overview/profile-overview').then((m) => m.ProfileOverview),
+          },
+          {
+            path: 'projects',
+            title: 'Proyectos · branbp.com',
+            data: { breadcrumb: 'Proyectos' },
+            loadComponent: () => import('./pages/profile/profile-projects/profile-projects').then((m) => m.ProfileProjectsPage),
+          },
+          {
+            path: 'experience',
+            title: 'Experiencia · branbp.com',
+            data: { breadcrumb: 'Experiencia' },
+            loadComponent: () => import('./pages/profile/profile-experience/profile-experience').then((m) => m.ProfileExperiencePage),
+          },
+          {
+            path: 'languages',
+            title: 'Idiomas · branbp.com',
+            data: { breadcrumb: 'Idiomas' },
+            loadComponent: () => import('./pages/profile/profile-languages/profile-languages').then((m) => m.ProfileLanguagesPage),
+          },
+          {
+            path: 'documents',
+            title: 'Documentos · branbp.com',
+            data: { breadcrumb: 'Documentos' },
+            loadComponent: () => import('./pages/profile/profile-documents/profile-documents').then((m) => m.ProfileDocumentsPage),
+          },
+        ],
       },
       {
         path: 'account',
         title: 'Mi cuenta · branbp.com',
         data: { breadcrumb: 'Mi cuenta' },
+        canActivate: [authGuard],
         loadComponent: () => import('./pages/account/account').then((m) => m.Account),
       },
       {
         path: 'admin',
         title: 'Administración · branbp.com',
         data: { breadcrumb: 'Administración' },
-        canActivate: [adminGuard],
+        canActivate: [authGuard, adminGuard],
         loadComponent: () => import('./pages/admin/admin').then((m) => m.Admin),
       },
     ],

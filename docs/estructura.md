@@ -13,10 +13,10 @@ Organización de carpetas, capas y reglas de código.
 ## Vista general
 
 ```text
-.github/workflows/         deploy.yml (web) · deploy-api.yml (API)
+.github/workflows/         deploy.yml (web) · deploy-api.yml (API) · set-role.yml (cambiar rol)
 api/                       API (Cloudflare Worker, TypeScript)
-  src/config/                variables de entorno y parámetros de seguridad
-  src/core/                  router, CORS, errores HTTP, autenticación y autorización
+  src/config/                variables de entorno, parámetros de seguridad y propietario de la web
+  src/core/                  router (con parámetros), CORS, errores HTTP, autenticación y autorización
   src/controllers/           capa HTTP
   src/managers/              lógica de negocio
   src/daos/                  acceso a datos
@@ -30,7 +30,7 @@ src/
   index.html                 único HTML con <html>, <head> y <body>
   styles.css                 único archivo de estilos
   app/
-    config/                  constantes, URL de la API y navegación de la cabecera
+    config/                  constantes, URL de la API y navegación
     models/                  tipos de datos
     utils/                   utilidades genéricas
     validators/              validadores de formularios
@@ -41,15 +41,17 @@ src/
     layouts/                 estructura común de páginas (cabecera, migas, contenido, pie)
     components/              piezas reutilizables, cada una con su .ts y su .html
       layout/                  header, user-menu, breadcrumbs, footer
-      ui/                      icon, badge, panel, hero, info-item, section-header, remote-state
+      ui/                      icon, badge, panel, hero, info-item, info-card, section-header, remote-state, piece, puzzle
       form/                    form-field
       auth/                    auth-card
-      home/                    projects-carousel, project-card, experience-section
+      landing/                 landing-hero, landing-cards, landing-banner
+      profile/                 projects-carousel, project-card, experience-section, languages-section
       projects/                project-list
-      documents/               document-list, document-card
       experience/              experience-list, experience-item
+      languages/               language-list, language-card
+      documents/               document-list, document-card
       account/                 account-profile, account-password
-    pages/                   home, projects, experience, documents, account, admin, login, register, verify
+    pages/                   home, profile (shell, overview, projects, experience, languages, documents), account, admin, login, register, verify
     app.routes.ts            todas las rutas
 testing/                   panel de automatización local (no se sube a GitHub)
 ```
@@ -75,11 +77,11 @@ Cada capa solo conoce a la inmediatamente inferior.
 
 | Regla | Detalle |
 |---|---|
-| Separación | HTML en `.html`, lógica en `.ts` y estilos solo en `styles.css`. Sin `<style>`, `style=""` ni `<script>` en las plantillas. |
-| Etiquetas | Todo son `div`. Solo se usan otras etiquetas cuando es imprescindible: `a`, `button`, `form`, `label`, `input`, `img`, `svg`, `router-outlet` y los componentes propios. |
-| Componentes | Cada pieza (cabecera, pie, sección, campo, tarjeta) es un componente. Las páginas solo los montan. |
-| Layout | Cabecera, migas de pan y pie se definen una sola vez en `layouts/main-layout` y se aplican por ruta. |
-| Datos | El contenido vive en la base de datos y se maneja con modelos y DAOs. No hay archivos SQL: la estructura y los datos iniciales son código (`db/migrations`, `db/seeds`). |
-| Constantes | Parámetros de seguridad en `api/src/config/security.ts`; constantes del frontend en `app/config/`. |
-| Reutilización | Lo repetido se extrae a `utils/` o a un componente (`AsyncAction`, `Countdown`, `RemoteList`, `RepeatingTimer`, `FormField`, `RemoteState`, `CodeManager`). |
-| Contratos | Lo intercambiable se programa contra una interfaz (`EmailSender`). |
+| Separación | HTML en `.html`, lógica en `.ts` y estilos solo en `styles.css`. Sin `<style>`, `style=""` ni `<script>` en las plantillas |
+| Etiquetas | Todo son `div`. Solo se usan otras cuando es imprescindible: `a`, `button`, `form`, `label`, `input`, `img`, `svg`, `iframe`, `router-outlet` y los componentes propios |
+| Componentes | Cada pieza (cabecera, pie, sección, campo, tarjeta) es un componente. Las páginas solo los montan |
+| Layout | Cabecera, migas de pan y pie se definen una sola vez en `layouts/main-layout` y se aplican por ruta |
+| Datos | El contenido vive en la base de datos y se maneja con modelos y DAOs. No hay archivos SQL: la estructura y los datos iniciales son código |
+| Registros | Lo que se elige por tipo (secciones de inicio, secciones de perfil, iconos) se resuelve con un registro (`Record<Tipo, Componente>`), no con condicionales |
+| Constantes | Parámetros de seguridad en `api/src/config/security.ts`; constantes del frontend en `app/config/` |
+| Reutilización | Lo repetido se extrae a `utils/` o a un componente (`AsyncAction`, `Countdown`, `RemoteList`, `RepeatingTimer`, `FormField`, `RemoteState`, `InfoCard`, `CodeManager`) |

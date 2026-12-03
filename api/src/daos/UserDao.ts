@@ -6,6 +6,7 @@ import type { User } from '../models/User';
 interface UserRow {
   id: string;
   email: string;
+  slug: string | null;
   name: string | null;
   password_hash: string | null;
   google_sub: string | null;
@@ -23,19 +24,19 @@ export class UserDao extends BaseDao {
     return this.map(await this.one<UserRow>('select * from users where id = $1', [id]));
   }
 
-  async create(email: string, passwordHash: string): Promise<User> {
+  async create(email: string, passwordHash: string, slug: string): Promise<User> {
     const row = await this.one<UserRow>(
-      'insert into users (email, password_hash) values ($1, $2) returning *',
-      [email, passwordHash],
+      'insert into users (email, password_hash, slug) values ($1, $2, $3) returning *',
+      [email, passwordHash, slug],
     );
     return this.map(row)!;
   }
 
   /** Alta con Google: sin contraseña y con el correo ya verificado por Google. */
-  async createWithGoogle(email: string, name: string | null, googleSub: string): Promise<User> {
+  async createWithGoogle(email: string, name: string | null, googleSub: string, slug: string): Promise<User> {
     const row = await this.one<UserRow>(
-      'insert into users (email, name, google_sub, verified_at) values ($1, $2, $3, now()) returning *',
-      [email, name, googleSub],
+      'insert into users (email, name, google_sub, slug, verified_at) values ($1, $2, $3, $4, now()) returning *',
+      [email, name, googleSub, slug],
     );
     return this.map(row)!;
   }
@@ -44,6 +45,27 @@ export class UserDao extends BaseDao {
     return this.map(
       await this.one<UserRow>('update users set google_sub = $2, updated_at = now() where id = $1 returning *', [id, googleSub]),
     );
+  }
+
+  async findBySlug(slug: string): Promise<User | null> {
+    return this.map(await this.one<UserRow>('select * from users where slug = $1', [slug]));
+  }
+
+  async slugExists(slug: string): Promise<boolean> {
+    return (await this.one<{ id: string }>('select id from users where slug = $1', [slug])) !== null;
+  }
+
+  async listWithoutSlug(): Promise<User[]> {
+    const rows = await this.db.query<UserRow>('select * from users where slug is null order by created_at');
+    return rows.map((row) => this.map(row)!);
+  }
+
+  async setSlug(id: string, slug: string): Promise<void> {
+    await this.db.query('update users set slug = $2, updated_at = now() where id = $1', [id, slug]);
+  }
+
+  async findFirstAdmin(): Promise<User | null> {
+    return this.map(await this.one<UserRow>("select * from users where role = 'admin' order by created_at limit 1"));
   }
 
   async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
@@ -76,6 +98,7 @@ export class UserDao extends BaseDao {
     return {
       id: row.id,
       email: row.email,
+      slug: row.slug ?? '',
       name: row.name,
       passwordHash: row.password_hash,
       googleSub: row.google_sub,

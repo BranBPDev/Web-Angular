@@ -1,0 +1,22 @@
+@switch (profiles.status()) {
+  @case ('ready') {
+    <router-outlet />
+  }
+  @case ('not-found') {
+    <app-puzzle>
+      <app-piece>
+        <div class="empty-state">
+          <div class="text-subtitle" role="heading" aria-level="1">Este perfil no existe</div>
+          <div class="text-secondary">Revisa la dirección o vuelve al inicio.</div>
+          <a class="btn btn--auto" routerLink="/">Ir al inicio</a>
+        </div>
+      </app-piece>
+    </app-puzzle>
+  }
+  @case ('error') {
+    <div class="text-error" role="alert">No se pudo cargar el perfil. Inténtalo de nuevo más tarde.</div>
+  }
+  @default {
+    <div class="text-secondary">Cargando perfil…</div>
+  }
+}

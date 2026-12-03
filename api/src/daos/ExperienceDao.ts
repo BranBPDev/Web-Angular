@@ -14,15 +14,16 @@ interface ExperienceRow {
 }
 
 export class ExperienceDao extends BaseDao {
-  async listVisible(): Promise<Experience[]> {
+  async listVisibleByUser(userId: string): Promise<Experience[]> {
     const rows = await this.db.query<ExperienceRow>(
       `select id, title, role, location, description,
               to_char(start_date, 'YYYY-MM-DD') as start_date,
               to_char(end_date, 'YYYY-MM-DD') as end_date,
               date_precision, image
          from experiences
-        where visible
-        order by position, start_date desc`,
+        where visible and user_id = $1
+        order by position, start_date`,
+      [userId],
     );
     return rows.map((row) => ({
       id: row.id,
@@ -37,15 +38,20 @@ export class ExperienceDao extends BaseDao {
     }));
   }
 
-  count(): Promise<number> {
-    return this.countRows('experiences');
+  countByUser(userId: string): Promise<number> {
+    return this.countRowsOf('experiences', userId);
   }
 
-  async create(experience: NewExperience): Promise<void> {
+  claimOrphans(userId: string): Promise<void> {
+    return this.claimRows('experiences', userId);
+  }
+
+  async create(userId: string, experience: NewExperience): Promise<void> {
     await this.db.query(
-      `insert into experiences (title, role, location, description, start_date, end_date, date_precision, image, position)
-       values ($1, $2, $3, $4, $5::date, $6::date, $7, $8, $9)`,
+      `insert into experiences (user_id, title, role, location, description, start_date, end_date, date_precision, image, position)
+       values ($1, $2, $3, $4, $5, $6::date, $7::date, $8, $9, $10)`,
       [
+        userId,
         experience.title,
         experience.role,
         experience.location,
