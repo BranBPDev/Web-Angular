@@ -1,4 +1,6 @@
+import { escapeHtml } from '../utils/html';
 import type { EmailMessage } from './EmailSender';
+import type { OutreachContent } from './OutreachComposer';
 
 /**
  * Plantillas de correo de la web. Todas comparten la misma estructura (logo, tarjeta y pie),
@@ -41,6 +43,36 @@ export class EmailTemplates {
   }
 
   /** Estructura común de todos los correos. Basada en tablas y estilos en línea para máxima compatibilidad. */
+  /** Correo del bot de búsqueda de empleo dirigido a una empresa. */
+  outreach(to: string, content: OutreachContent): EmailMessage {
+    const banner = content.testBanner
+      ? `<p style="margin:0 0 16px;padding:10px 12px;font-size:13px;line-height:1.5;color:#7a4b00;background:#fff4dc;border-radius:8px">${escapeHtml(content.testBanner)}</p>`
+      : '';
+    const paragraphs = content.paragraphs.map((text) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.55">${escapeHtml(text)}</p>`).join('');
+    const highlights = content.highlights
+      .filter((group) => group.items.length > 0)
+      .map(
+        (group) =>
+          `<p style="margin:0 0 4px;font-size:14px;font-weight:600">${escapeHtml(group.label)}</p>` +
+          `<ul style="margin:0 0 14px;padding-left:20px;font-size:14px;line-height:1.5">${group.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`,
+      )
+      .join('');
+    const link = `<p style="margin:6px 0 18px"><a href="${escapeHtml(content.profileUrl)}" style="display:inline-block;padding:10px 18px;font-size:14px;font-weight:600;color:#ffffff;background:#0a828e;border-radius:8px;text-decoration:none">Ver el perfil completo</a></p>`;
+    const footer = `<p style="margin:0;font-size:12px;line-height:1.5;color:#5b6472">${escapeHtml(content.footer)}</p>`;
+
+    const text = [
+      content.testBanner,
+      ...content.paragraphs,
+      ...content.highlights.filter((group) => group.items.length > 0).map((group) => `${group.label}:\n${group.items.map((item) => `- ${item}`).join('\n')}`),
+      `Perfil completo: ${content.profileUrl}`,
+      content.footer,
+    ]
+      .filter((part): part is string => Boolean(part))
+      .join('\n\n');
+
+    return { to, subject: content.subject, text, html: this.layout('Candidatura', banner + paragraphs + highlights + link + footer) };
+  }
+
   private layout(title: string, content: string): string {
     return `<!doctype html>
 <html lang="es">

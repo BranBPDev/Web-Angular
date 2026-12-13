@@ -1,5 +1,9 @@
-<app-hero eyebrow="Cuenta" heading="Mi cuenta" text="Consulta los datos de tu cuenta y gestiona su seguridad." />
+<app-hero eyebrow="Cuenta" heading="Mi cuenta" text="Consulta los datos de tu cuenta, sube tus documentos y gestiona su seguridad." />
 <app-account-profile />
+<app-account-files />
+@if (session.isAdmin()) {
+  <app-account-outreach />
+}
 @if (session.user()?.hasPassword) {
   <app-account-password />
 }

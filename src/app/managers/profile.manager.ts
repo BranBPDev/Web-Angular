@@ -19,14 +19,21 @@ export class ProfileManager {
   readonly available = computed(() => this.data()?.available ?? []);
   readonly projects = computed(() => this.data()?.projects ?? []);
   readonly experience = computed(() => this.data()?.experience ?? []);
+  readonly education = computed(() => this.data()?.education ?? []);
   readonly languages = computed(() => this.data()?.languages ?? []);
   readonly documents = computed(() => this.data()?.documents ?? []);
 
   /** Vistas de cada lista con su estado, para los componentes que muestran "cargando", error o "sin contenido". */
   readonly projectsState = this.stateOf(this.projects);
   readonly experienceState = this.stateOf(this.experience);
+  readonly educationState = this.stateOf(this.education);
   readonly languagesState = this.stateOf(this.languages);
   readonly documentsState = this.stateOf(this.documents);
+
+  /** Olvida el perfil cargado: la próxima vez que se pida se vuelve a descargar (p. ej. tras analizar un documento). */
+  invalidate(): void {
+    this.data.set(null);
+  }
 
   async load(slug: string): Promise<void> {
     if (this.data()?.slug === slug) {

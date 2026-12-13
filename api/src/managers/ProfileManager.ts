@@ -1,5 +1,6 @@
 import { HttpError } from '../core/errors';
 import type { DocumentDao } from '../daos/DocumentDao';
+import type { EducationDao } from '../daos/EducationDao';
 import type { ExperienceDao } from '../daos/ExperienceDao';
 import type { LanguageDao } from '../daos/LanguageDao';
 import type { ProfileSectionDao } from '../daos/ProfileSectionDao';
@@ -13,6 +14,7 @@ export class ProfileManager {
     private readonly users: UserDao,
     private readonly projects: ProjectDao,
     private readonly experiences: ExperienceDao,
+    private readonly education: EducationDao,
     private readonly languages: LanguageDao,
     private readonly documents: DocumentDao,
     private readonly sections: ProfileSectionDao,
@@ -22,9 +24,10 @@ export class ProfileManager {
     const user = await this.users.findBySlug(slug.trim().toLowerCase());
     if (!user || !user.verifiedAt) throw HttpError.notFound('PROFILE_NOT_FOUND', 'Este perfil no existe.');
 
-    const [projects, experience, languages, documents, sections] = await Promise.all([
+    const [projects, experience, education, languages, documents, sections] = await Promise.all([
       this.projects.listVisibleByUser(user.id),
       this.experiences.listVisibleByUser(user.id),
+      this.education.listVisibleByUser(user.id),
       this.languages.listVisibleByUser(user.id),
       this.documents.listVisibleByUser(user.id),
       this.sections.listVisibleByUser(user.id),
@@ -33,6 +36,7 @@ export class ProfileManager {
     const available: ProfileContentType[] = [];
     if (projects.length) available.push('projects');
     if (experience.length) available.push('experience');
+    if (education.length) available.push('education');
     if (languages.length) available.push('languages');
     if (documents.length) available.push('documents');
 
@@ -43,6 +47,7 @@ export class ProfileManager {
       available,
       projects,
       experience,
+      education,
       languages,
       documents,
     };

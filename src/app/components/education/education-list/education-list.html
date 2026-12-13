@@ -1,0 +1,7 @@
+<app-remote-state [source]="source">
+  <div class="education-list">
+    @for (item of items(); track item.id) {
+      <app-education-item [item]="item" />
+    }
+  </div>
+</app-remote-state>

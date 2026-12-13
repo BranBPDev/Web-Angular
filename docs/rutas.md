@@ -18,6 +18,7 @@ Mapa de URL y convención para añadir páginas nuevas. Todas se declaran en `sr
 | `/u/<usuario>` | Perfil de un usuario | Público | Sí | Inicio > usuario |
 | `/u/<usuario>/projects` | Sus proyectos | Público | Sí | Inicio > usuario > Proyectos |
 | `/u/<usuario>/experience` | Su experiencia | Público | Sí | Inicio > usuario > Experiencia |
+| `/u/<usuario>/education` | Su formación | Público | Sí | Inicio > usuario > Formación |
 | `/u/<usuario>/languages` | Sus idiomas | Público | Sí | Inicio > usuario > Idiomas |
 | `/u/<usuario>/documents` | Sus documentos | Público | Sí | Inicio > usuario > Documentos |
 | `/account` | Mi cuenta | Con sesión | Sí | Inicio > Mi cuenta |

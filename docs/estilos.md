@@ -34,7 +34,8 @@ Sistema de diseño de `src/styles.css`, el único archivo de estilos de la web.
 | `--radius-sm`, `--radius-md`, `--radius-pill`, `--shadow-card`, `--transition` | Forma y movimiento |
 | `--header-height`, `--content-width`, `--auth-width` | Medidas de estructura |
 | `--carousel-card-width`, `--carousel-gap`, `--carousel-duration` | Medidas y velocidad del carrusel |
-| `--color-surface-alt`, `--knob-w`, `--knob-h`, `--rope-a`, `--rope-b`, `--rope-ring` | Piezas del puzle y cuerda (ver [Puzle](puzle.md)) |
+| `--color-surface-alt`, `--knob-w`, `--knob-h`, `--rope-a`, `--rope-b`, `--rope-ring`, `--rope-inset` | Piezas del puzle y cuerdas (ver [Puzle](puzle.md)) |
+| `--level-low`, `--level-mid`, `--level-high`, `--level-max` | Colores del gráfico de idiomas según el nivel |
 
 ---
 

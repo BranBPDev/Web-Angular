@@ -1,4 +1,18 @@
-<div class="language-card">
+<div
+  class="language-card"
+  [class.language-card--filled]="visible()"
+  [class.language-card--low]="band() === 'low'"
+  [class.language-card--mid]="band() === 'mid'"
+  [class.language-card--high]="band() === 'high'"
+  [class.language-card--max]="band() === 'max'"
+>
+  <div class="language-card__chart">
+    <svg class="language-card__svg" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="language-card__track" cx="50" cy="50" r="42" />
+      <circle class="language-card__progress" cx="50" cy="50" r="42" />
+    </svg>
+    <div class="language-card__value text-heading">{{ language().proficiency }}%</div>
+  </div>
   <div class="text-heading" role="heading" aria-level="3">{{ language().name }}</div>
   <app-badge variant="neutral">{{ language().level }}</app-badge>
 </div>

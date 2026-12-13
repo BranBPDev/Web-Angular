@@ -1,0 +1,17 @@
+<app-panel heading="Asistente de búsqueda de empleo">
+  <div class="text-secondary">
+    Modo de pruebas. El bot redacta, con los datos de tu perfil, el correo que recibiría una empresa y lo envía solo a la dirección de
+    pruebas. Cuando esté listo, escribirá a las empresas reales.
+  </div>
+
+  <button class="btn btn--auto" type="button" [disabled]="action.pending()" (click)="send()">
+    {{ action.pending() ? 'Enviando…' : 'Enviar correo de prueba' }}
+  </button>
+
+  @if (action.error(); as message) {
+    <div class="text-error" role="alert">{{ message }}</div>
+  }
+  @if (result(); as sent) {
+    <div class="text-ok" role="status">Correo enviado a {{ sent.recipient }}: «{{ sent.subject }}».</div>
+  }
+</app-panel>

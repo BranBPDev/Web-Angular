@@ -1,4 +1,5 @@
 import type { DocumentBlock } from './DocumentBlock';
+import type { Education } from './Education';
 import type { Experience } from './Experience';
 import type { Language } from './Language';
 import type { ProfileSectionType } from './ProfileSection';
@@ -17,6 +18,7 @@ export interface Profile {
   available: ProfileContentType[];
   projects: Project[];
   experience: Experience[];
+  education: Education[];
   languages: Language[];
   documents: DocumentBlock[];
 }

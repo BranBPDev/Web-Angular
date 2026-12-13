@@ -50,6 +50,12 @@ export const routes: Routes = [
             loadComponent: () => import('./pages/profile/profile-experience/profile-experience').then((m) => m.ProfileExperiencePage),
           },
           {
+            path: 'education',
+            title: 'Formación · branbp.com',
+            data: { breadcrumb: 'Formación' },
+            loadComponent: () => import('./pages/profile/profile-education/profile-education').then((m) => m.ProfileEducationPage),
+          },
+          {
             path: 'languages',
             title: 'Idiomas · branbp.com',
             data: { breadcrumb: 'Idiomas' },

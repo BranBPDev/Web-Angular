@@ -13,6 +13,9 @@ export interface Experience {
   endDate: string | null;
   datePrecision: DatePrecision;
   image: string | null;
+  /** Autoría y licencia de la imagen, si procede de una búsqueda. */
+  imageCredit: string | null;
+  imageSourceUrl: string | null;
 }
 
 /** Datos para crear un registro nuevo (el identificador lo genera la base de datos). */

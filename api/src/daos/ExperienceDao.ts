@@ -11,6 +11,8 @@ interface ExperienceRow {
   end_date: string | null;
   date_precision: string;
   image: string | null;
+  image_credit: string | null;
+  image_source_url: string | null;
 }
 
 export class ExperienceDao extends BaseDao {
@@ -19,7 +21,7 @@ export class ExperienceDao extends BaseDao {
       `select id, title, role, location, description,
               to_char(start_date, 'YYYY-MM-DD') as start_date,
               to_char(end_date, 'YYYY-MM-DD') as end_date,
-              date_precision, image
+              date_precision, image, image_credit, image_source_url
          from experiences
         where visible and user_id = $1
         order by position, start_date`,
@@ -35,6 +37,8 @@ export class ExperienceDao extends BaseDao {
       endDate: row.end_date,
       datePrecision: row.date_precision === 'month' ? 'month' : 'year',
       image: row.image,
+      imageCredit: row.image_credit,
+      imageSourceUrl: row.image_source_url,
     }));
   }
 
@@ -46,10 +50,13 @@ export class ExperienceDao extends BaseDao {
     return this.claimRows('experiences', userId);
   }
 
-  async create(userId: string, experience: NewExperience): Promise<void> {
-    await this.db.query(
-      `insert into experiences (user_id, title, role, location, description, start_date, end_date, date_precision, image, position)
-       values ($1, $2, $3, $4, $5, $6::date, $7::date, $8, $9, $10)`,
+  /** Crea una experiencia y devuelve su identificador. */
+  async create(userId: string, experience: NewExperience, sourceFileId: string | null = null): Promise<string> {
+    const row = await this.one<{ id: string }>(
+      `insert into experiences (user_id, title, role, location, description, start_date, end_date, date_precision,
+                                image, image_credit, image_source_url, position, source, source_file_id)
+       values ($1, $2, $3, $4, $5, $6::date, $7::date, $8, $9, $10, $11, $12, $13, $14)
+       returning id`,
       [
         userId,
         experience.title,
@@ -60,8 +67,44 @@ export class ExperienceDao extends BaseDao {
         experience.endDate,
         experience.datePrecision,
         experience.image,
+        experience.imageCredit,
+        experience.imageSourceUrl,
         experience.position,
+        sourceFileId ? 'ai' : 'manual',
+        sourceFileId,
       ],
+    );
+    return row?.id ?? '';
+  }
+
+  async setImage(id: string, image: string, credit: string, sourceUrl: string): Promise<void> {
+    await this.db.query('update experiences set image = $2, image_credit = $3, image_source_url = $4, updated_at = now() where id = $1', [
+      id,
+      image,
+      credit,
+      sourceUrl,
+    ]);
+  }
+
+  async existsSimilar(userId: string, title: string, startYear: number): Promise<boolean> {
+    const row = await this.one<{ id: string }>(
+      'select id from experiences where user_id = $1 and lower(title) = lower($2) and extract(year from start_date) = $3',
+      [userId, title, startYear],
+    );
+    return row !== null;
+  }
+
+  async deleteBySourceFile(fileId: string): Promise<void> {
+    await this.db.query('delete from experiences where source_file_id = $1', [fileId]);
+  }
+
+  /** Numera las experiencias de un usuario de la más antigua a la más reciente. */
+  async reorderChronologically(userId: string): Promise<void> {
+    await this.db.query(
+      `update experiences e set position = o.rank
+         from (select id, row_number() over (order by start_date, created_at) as rank from experiences where user_id = $1) o
+        where e.id = o.id`,
+      [userId],
     );
   }
 

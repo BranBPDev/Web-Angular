@@ -1,4 +1,5 @@
 import { DocumentDao } from '../daos/DocumentDao';
+import { EducationDao } from '../daos/EducationDao';
 import { ExperienceDao } from '../daos/ExperienceDao';
 import { LandingDao } from '../daos/LandingDao';
 import { LanguageDao } from '../daos/LanguageDao';
@@ -21,6 +22,7 @@ async function main(): Promise<void> {
     new UserDao(db),
     new ProjectDao(db),
     new ExperienceDao(db),
+    new EducationDao(db),
     new DocumentDao(db),
     new LanguageDao(db),
     new ProfileSectionDao(db),

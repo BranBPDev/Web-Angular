@@ -1,6 +1,9 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
+import { API_BASE_URL } from '../../../config/api.config';
 import { DocumentBlock } from '../../../models/document.model';
+import { downloadFile } from '../../../utils/download';
+import { resolveFileUrl } from '../../../utils/file';
 import { printDocument } from '../../../utils/print-document';
 import { Icon } from '../../ui/icon/icon';
 
@@ -12,17 +15,22 @@ import { Icon } from '../../ui/icon/icon';
 })
 export class DocumentCard {
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly apiBase = inject(API_BASE_URL);
 
   readonly block = input.required<DocumentBlock>();
 
-  protected readonly url = computed(() => this.block().fileUrl ?? '');
+  protected readonly url = computed(() => resolveFileUrl(this.apiBase, this.block().fileUrl ?? ''));
   protected readonly previewUrl = computed(() => this.sanitizer.bypassSecurityTrustResourceUrl(`${this.url()}#view=FitH`));
   protected readonly downloadName = computed(() => {
-    const extension = this.url().split('.').pop() ?? 'pdf';
-    return `${this.block().title.replace(/[\\/:*?"<>|]/g, '')}.${extension}`;
+    const extension = (this.block().fileUrl ?? '').split('.').pop() ?? 'pdf';
+    return `${this.block().title.replace(/[\\/:*?"<>|]/g, '')}.${extension.length <= 4 ? extension : 'pdf'}`;
   });
 
+  protected download(): void {
+    void downloadFile(this.url(), this.downloadName());
+  }
+
   protected print(): void {
-    printDocument(this.url());
+    void printDocument(this.url());
   }
 }

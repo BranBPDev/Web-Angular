@@ -6,9 +6,9 @@
       <a class="btn btn--ghost" [href]="url()" target="_blank" rel="noopener noreferrer">
         <app-icon name="eye" [size]="16" />Ver
       </a>
-      <a class="btn btn--ghost" [href]="url()" [attr.download]="downloadName()">
+      <button type="button" class="btn btn--ghost" (click)="download()">
         <app-icon name="download" [size]="16" />Descargar
-      </a>
+      </button>
       <button type="button" class="btn btn--ghost" (click)="print()">
         <app-icon name="printer" [size]="16" />Imprimir
       </button>
