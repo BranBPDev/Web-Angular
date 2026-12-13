@@ -1,0 +1,50 @@
+<app-panel heading="Documentos y datos">
+  <div class="text-secondary">
+    Sube tu currículum o tus títulos en PDF (hasta 5 MB). Se leen en tu propio dispositivo y completan tu perfil con tu experiencia,
+    tu formación y tus idiomas. Los datos se guardan, así que no hay que repetirlos. Los documentos son privados hasta que decidas
+    mostrarlos en tu perfil.
+  </div>
+
+  <label class="btn btn--auto file-picker" [class.file-picker--disabled]="upload.pending()">
+    <app-icon name="file-text" [size]="16" />{{ upload.pending() ? 'Procesando…' : 'Subir documento' }}
+    <input class="file-picker__input" type="file" accept=".pdf,application/pdf" [disabled]="upload.pending()" (change)="onFile($event)" />
+  </label>
+
+  @if (upload.error(); as message) {
+    <div class="text-error" role="alert">{{ message }}</div>
+  }
+  @if (working.error(); as message) {
+    <div class="text-error" role="alert">{{ message }}</div>
+  }
+  @if (notice(); as text) {
+    <div class="text-ok" role="status">{{ text }}</div>
+  }
+  @if (loadFailed()) {
+    <div class="text-error" role="alert">No se pudo cargar la lista de documentos.</div>
+  }
+
+  @if (manager.files().length > 0) {
+    <div class="separator"></div>
+    <div class="file-list">
+      @for (file of manager.files(); track file.id) {
+        <div class="file-row">
+          <div class="file-row__info">
+            <div class="text-info text-strong text-break">{{ file.fileName }}</div>
+            <div class="text-secondary">{{ sizeLabel(file) }} · {{ statusLabel(file) }}</div>
+            @if (file.analysisError) {
+              <div class="text-error">{{ file.analysisError }}</div>
+            }
+          </div>
+
+          <div class="file-row__actions">
+            <button type="button" class="btn btn--ghost" [disabled]="working.pending() || upload.pending()" (click)="analyze(file)">Analizar de nuevo</button>
+            <button type="button" class="btn btn--ghost" [disabled]="working.pending() || upload.pending()" (click)="toggleVisible(file)">
+              {{ file.visible ? 'Ocultar en mi perfil' : 'Mostrar en mi perfil' }}
+            </button>
+            <button type="button" class="btn btn--ghost" [disabled]="working.pending() || upload.pending()" (click)="remove(file)">Eliminar</button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</app-panel>

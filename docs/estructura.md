@@ -24,13 +24,15 @@ api/                       API (Cloudflare Worker, TypeScript)
   src/db/                    conexión a Neon, migraciones (migrations/) y datos iniciales (seeds/)
   src/cli/                   comandos: migrate y set-role
   src/utils/                 utilidades genéricas
+ai/                        entrenamiento y pruebas del analizador de documentos (ver docs/ia-propia.md)
 docs/                      documentación (el índice está en README.md)
 public/                    favicon.ico, logo.png, projects/, experience/ y documents/
 src/
   index.html                 único HTML con <html>, <head> y <body>
   styles.css                 único archivo de estilos
   app/
-    config/                  constantes, URL de la API y navegación
+    ai/                      analizador propio de documentos (lector de PDF, modelo y montaje de datos)
+    config/                  constantes, URL de la API y menú del perfil
     models/                  tipos de datos
     utils/                   utilidades genéricas
     validators/              validadores de formularios
@@ -45,13 +47,14 @@ src/
       form/                    form-field
       auth/                    auth-card
       landing/                 landing-hero, landing-cards, landing-banner
-      profile/                 projects-carousel, project-card, experience-section, languages-section
+      profile/                 projects-carousel, project-card, experience-section, education-section, languages-section, profile-sidebar
       projects/                project-list
       experience/              experience-list, experience-item
+      education/               education-list, education-item
       languages/               language-list, language-card
       documents/               document-list, document-card
-      account/                 account-profile, account-password
-    pages/                   home, profile (shell, overview, projects, experience, languages, documents), account, admin, login, register, verify
+      account/                 account-profile, account-files, account-outreach, account-password
+    pages/                   home, profile (shell, overview, projects, experience, education, languages, documents), account, admin, login, register, verify
     app.routes.ts            todas las rutas
 testing/                   panel de automatización local (no se sube a GitHub)
 ```

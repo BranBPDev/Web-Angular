@@ -1,6 +1,11 @@
 @switch (profiles.status()) {
   @case ('ready') {
-    <router-outlet />
+    <div class="profile-layout">
+      <app-profile-sidebar />
+      <div class="profile-layout__content">
+        <router-outlet />
+      </div>
+    </div>
   }
   @case ('not-found') {
     <app-puzzle>

@@ -37,3 +37,8 @@ Cómo se publica la web y la API.
 | `deploy.yml` | Cambios en la web | Compila Angular y publica en GitHub Pages |
 | `deploy-api.yml` | Cambios en `api/` | Migra la base de datos y publica el Worker |
 | `set-role.yml` | A mano (Run workflow) | Cambia el rol de un usuario (`admin` o `user`) |
+
+Secretos de la API: `NEON_DATABASE_URL`, `JWT_SECRET`, `RESEND_API_KEY` y `GOOGLE_CLIENT_ID`. No hay claves de servicios de IA: el análisis
+de documentos es propio y se hace en el navegador.
+
+La API usa además un almacén de archivos (Cloudflare R2, bucket `branbp-files`). Ver [Documentos y datos](documentos-ia.md).

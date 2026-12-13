@@ -12,11 +12,12 @@ Cabecera, menú de usuario y migas de pan.
 
 ## Cabecera
 
-La cabecera (`components/layout/header`) es fija y tiene tres zonas: logo a la izquierda, lista de páginas en el centro y
-menú de usuario a la derecha. Las zonas laterales ocupan el mismo ancho, así que la lista queda siempre centrada.
+La cabecera (`components/layout/header`) es fija y **siempre igual** en toda la web: logo a la izquierda y menú de usuario a la derecha.
+No cambia al entrar en un perfil.
 
-| Estado de un enlace | Aspecto |
-|---|---|
+El acceso a las secciones de un perfil está en su menú lateral, no en la cabecera.
+
+---|---|
 | Normal | Texto en color secundario |
 | Hover | Texto en color principal y barra inferior del ancho del texto |
 | Página actual | Igual que el hover, de forma permanente (incluye sus subpáginas) |
@@ -25,14 +26,15 @@ La barra es un `::after` del enlace; los colores y la transición salen de las v
 
 ---
 
-## Qué lista se muestra
+## Menú lateral del perfil
 
-`NavManager` decide la lista según la URL:
+Dentro de `/u/<usuario>`, un menú a la izquierda (`app-profile-sidebar`) lleva a cada sección del perfil. Solo muestra las páginas para
+las que ese perfil tiene datos y marca la actual con una barra y el color principal; en pantallas pequeñas pasa a ser un menú horizontal
+sobre el contenido. Las páginas posibles están en `PROFILE_NAV`, en `src/app/config/nav.config.ts`.
 
-| Dónde estás | Lista |
-|---|---|
+---|---|
 | Fuera de un perfil | `PLATFORM_NAV` (de momento, vacía) |
-| En `/u/<usuario>` | `PROFILE_NAV`, solo con las páginas para las que ese perfil tiene datos |
+| En `/u/<usuario>` | `PROFILE_NAV` (proyectos, experiencia, formación, idiomas y documentos), solo con las páginas para las que ese perfil tiene datos |
 
 Ambas listas están en `src/app/config/nav.config.ts`.
 

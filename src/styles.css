@@ -58,7 +58,7 @@
 
   /* Medidas de estructura */
   --header-height: 64px;
-  --content-width: 1040px;
+  --content-width: 1160px;
   --auth-width: 400px;
 
   /* Carrusel */
@@ -68,6 +68,11 @@
   --rope-a: #b8925a;                  /* cuerda */
   --rope-b: #8d6b3b;
   --rope-ring: #6f7c86;               /* anillas de enganche */
+  --rope-inset: 36px;                 /* distancia de las cuerdas al borde de la pieza */
+  --level-low: #d9573b;               /* idiomas: color del gráfico según el nivel */
+  --level-mid: #e0a526;
+  --level-high: #0a828e;
+  --level-max: #2f9e6e;
 
   --carousel-card-width: 320px;
   --carousel-gap: var(--space-4);
@@ -128,7 +133,8 @@ app-home, app-account, app-admin {
 }
 
 app-header, app-footer, app-hero, app-document-list, app-document-card,
-app-puzzle, app-piece, app-landing-hero, app-landing-cards, app-landing-banner, app-language-list, app-languages-section,
+app-profile-sidebar, app-puzzle, app-piece, app-education-list, app-education-item, app-education-section, app-profile-education,
+app-account-files, app-account-outreach, app-landing-hero, app-landing-cards, app-landing-banner, app-language-list, app-languages-section,
 app-profile-shell, app-profile-overview, app-profile-projects, app-profile-experience, app-profile-languages, app-profile-documents, app-panel, app-form-field, app-breadcrumbs, app-remote-state, app-section-header,
 app-projects-carousel, app-experience-section, app-experience-list, app-experience-item, app-project-list,
 app-account-profile, app-account-password {
@@ -142,6 +148,8 @@ app-project-card {
   flex-flow: column nowrap;
   width: 100%;
 }
+
+app-puzzle { position: relative; }
 
 app-language-card {
   display: flex;
@@ -239,35 +247,6 @@ app-user-menu, app-icon, app-badge {
 
 .header__side { display: flex; flex-flow: row nowrap; align-items: center; flex: 1 1 0; min-width: 0; }
 .header__side--end { justify-content: flex-end; }
-
-/* Navegación centrada. La barra inferior se dibuja con ::after y aparece al pasar el ratón y en la página actual */
-.header__nav { display: flex; flex-flow: row nowrap; align-items: stretch; justify-content: center; flex: 0 0 auto; gap: var(--space-2); height: 100%; }
-.header__link {
-  position: relative;
-  display: flex;
-  flex-flow: row nowrap;
-  align-items: center;
-  height: 100%;
-  padding: 0 var(--space-3);
-  font-size: var(--size-secondary);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-muted);
-  transition: color var(--transition);
-}
-.header__link::after {
-  content: '';
-  position: absolute;
-  right: var(--space-3);
-  bottom: 0;
-  left: var(--space-3);
-  height: 3px;
-  background: var(--color-primary);
-  border-radius: 3px 3px 0 0;
-  transform: scaleX(0);
-  transition: transform var(--transition);
-}
-.header__link:hover, .header__link--active { color: var(--color-primary); }
-.header__link:hover::after, .header__link--active::after { transform: scaleX(1); }
 
 .header__brand { display: flex; flex-flow: row nowrap; align-items: center; gap: var(--space-3); }
 .header__logo { display: block; width: 34px; height: auto; }
@@ -543,23 +522,68 @@ app-user-menu, app-icon, app-badge {
 
 .project-list { display: flex; flex-flow: column nowrap; gap: var(--space-5); width: 100%; }
 
-/* Puzle: las secciones son piezas que encajan. La cuerda se recoge al hacer scroll (ver Puzzle en el código) */
+/* Perfil: menú lateral y contenido */
+.profile-layout { display: flex; flex-flow: row nowrap; align-items: flex-start; gap: var(--space-6); width: 100%; }
+.profile-layout__content { display: flex; flex-flow: column nowrap; flex: 1 1 0; min-width: 0; }
+
+.side-menu {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-5));
+  display: flex;
+  flex-flow: column nowrap;
+  flex: 0 0 210px;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.side-menu__title { padding: var(--space-2) var(--space-3); }
+.side-menu__link {
+  position: relative;
+  padding: 10px var(--space-3) 10px var(--space-4);
+  font-size: var(--size-secondary);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
+}
+.side-menu__link::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 3px;
+  background: var(--color-primary);
+  border-radius: 3px;
+  transform: scaleY(0);
+  transition: transform var(--transition);
+}
+.side-menu__link:hover, .side-menu__link--active { color: var(--color-primary); }
+.side-menu__link:hover::before, .side-menu__link--active::before { transform: scaleY(1); }
+
+/* Puzle: las secciones son piezas que encajan, unidas por cuerdas laterales que se recogen al hacer scroll */
+.puzzle__pieces { display: flex; flex-flow: column nowrap; width: 100%; }
+.puzzle__ropes { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+
 .piece {
   --piece-bg: var(--color-surface);
   position: relative;
-  top: var(--gap, 0px);
   display: flex;
   flex-flow: column nowrap;
   width: 100%;
   background: var(--piece-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  transform: translateY(var(--gap, 0px)) rotate(var(--tilt, 0deg));
+  will-change: transform;
 }
-app-puzzle > :nth-child(even) .piece { --piece-bg: var(--color-surface-alt); }
-app-puzzle > :not(:first-child) .piece { margin-top: -1px; }
+.puzzle__pieces > :nth-child(even) .piece { --piece-bg: var(--color-surface-alt); }
+.puzzle__pieces > :not(:first-child) .piece { margin-top: -1px; }
 
 .piece__body { display: flex; flex-flow: column nowrap; justify-content: center; gap: var(--space-5); min-height: 40vh; padding: var(--space-6) var(--space-5); }
-app-puzzle > :not(:first-child) .piece__body { padding-top: calc(var(--space-6) + var(--knob-h)); }
+.puzzle__pieces > :not(:first-child) .piece__body { padding-top: calc(var(--space-6) + var(--knob-h)); }
 
 .piece__socket, .piece__knob { position: absolute; left: 50%; display: flex; width: var(--knob-w); height: var(--knob-h); margin-left: calc(var(--knob-w) / -2); }
 .piece__socket { top: -1px; z-index: 1; }
@@ -569,36 +593,37 @@ app-puzzle > :not(:first-child) .piece__body { padding-top: calc(var(--space-6) 
 .piece__socket .piece__shape-fill { fill: var(--color-bg); }
 .piece__shape-line { fill: none; stroke: var(--color-border); stroke-width: 1; }
 
-app-puzzle > :first-child .piece__socket, app-puzzle > :first-child .piece__rope { display: none; }
-app-puzzle > :last-child .piece__knob { display: none; }
+.puzzle__pieces > :first-child .piece__socket, .puzzle__pieces > :first-child .piece__anchor--top { display: none; }
+.puzzle__pieces > :last-child .piece__knob, .puzzle__pieces > :last-child .piece__anchor--bottom { display: none; }
 
-/* Cuerda entre el saliente de la pieza anterior y el hueco de esta: su largo es la separación actual */
-.piece__rope {
-  position: absolute;
-  top: calc(var(--knob-h) - var(--gap, 0px));
-  left: 50%;
-  z-index: 3;
-  width: 6px;
-  height: var(--gap, 0px);
-  margin-left: -3px;
-  background: repeating-linear-gradient(135deg, var(--rope-a) 0 3px, var(--rope-b) 3px 6px);
-  border-radius: 3px;
-  pointer-events: none;
-  transition: opacity var(--transition);
-}
-.piece__rope::before, .piece__rope::after {
+/* Anclajes de las cuerdas: una anilla en cada esquina, a los lados del saliente */
+.piece__anchor { position: absolute; width: 1px; height: 1px; }
+.piece__anchor--top { top: 0; }
+.piece__anchor--bottom { bottom: 0; }
+.piece__anchor--left { left: var(--rope-inset); }
+.piece__anchor--right { right: var(--rope-inset); }
+.piece__anchor::before {
   content: '';
   position: absolute;
+  top: 50%;
   left: 50%;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
+  background: var(--color-bg);
   border: 3px solid var(--rope-ring);
   border-radius: var(--radius-pill);
   transform: translate(-50%, -50%);
+  transition: opacity var(--transition);
 }
-.piece__rope::before { top: 0; }
-.piece__rope::after { top: 100%; }
-.piece--joined .piece__rope { opacity: 0; }
+.piece--joined .piece__anchor--top::before, .piece--next-joined .piece__anchor--bottom::before { opacity: 0; }
+
+@keyframes piece-snap { 0% { scale: 1; } 40% { scale: 1.012; } 100% { scale: 1; } }
+.piece--snap { animation: piece-snap 480ms cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+
+/* Cuerdas: las coloca y estira el código entre dos anclajes */
+.rope { position: absolute; top: 0; left: 0; width: 6px; margin-left: -3px; transform-origin: 50% 0; will-change: transform; transition: opacity var(--transition); }
+.rope__line { width: 100%; height: 100%; background: repeating-linear-gradient(135deg, var(--rope-a) 0 3px, var(--rope-b) 3px 6px); border-radius: 3px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+.rope--hidden { opacity: 0; }
 
 /* Página de inicio y tarjetas informativas */
 .landing-hero { display: flex; flex-flow: column nowrap; align-items: center; gap: var(--space-4); }
@@ -612,7 +637,59 @@ app-puzzle > :last-child .piece__knob { display: none; }
 
 /* Idiomas y estado vacío */
 .language-list { display: flex; flex-flow: row wrap; gap: var(--space-4); width: 100%; }
-.language-card { display: flex; flex-flow: column nowrap; align-items: flex-start; flex: 1 1 200px; gap: var(--space-2); padding: var(--space-4) var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.language-card {
+  --ring-color: var(--level-high);
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+  flex: 1 1 200px;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.language-card--low { --ring-color: var(--level-low); }
+.language-card--mid { --ring-color: var(--level-mid); }
+.language-card--high { --ring-color: var(--level-high); }
+.language-card--max { --ring-color: var(--level-max); }
+
+.language-card__chart { position: relative; display: flex; flex-flow: row nowrap; align-items: center; justify-content: center; width: 120px; height: 120px; margin-bottom: var(--space-2); }
+.language-card__svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.language-card__track, .language-card__progress { fill: none; stroke-width: 9; }
+.language-card__track { stroke: var(--color-border); }
+.language-card__progress {
+  stroke: var(--ring-color);
+  stroke-linecap: round;
+  stroke-dasharray: 264;
+  stroke-dashoffset: 264;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.language-card--filled .language-card__progress { stroke-dashoffset: var(--ring-offset, 264); }
+.language-card__value { position: relative; color: var(--ring-color); }
+
+/* Formación */
+.education-list { display: flex; flex-flow: column nowrap; gap: var(--space-4); width: 100%; }
+.education-item {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+/* Documentos subidos desde la cuenta */
+.file-picker { position: relative; cursor: pointer; }
+.file-picker__input { display: none; }
+.file-picker--disabled { opacity: 0.6; cursor: progress; }
+.file-list { display: flex; flex-flow: column nowrap; gap: var(--space-3); width: 100%; }
+.file-row { display: flex; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.file-row__info { display: flex; flex-flow: column nowrap; flex: 1 1 240px; gap: 2px; min-width: 0; }
+.file-row__actions { display: flex; flex-flow: row wrap; align-items: center; gap: var(--space-2); }
 .empty-state { display: flex; flex-flow: column nowrap; align-items: center; gap: var(--space-3); text-align: center; }
 
 /* Documentos: título, acciones y vista previa del archivo */
@@ -635,7 +712,21 @@ app-puzzle > :last-child .piece__knob { display: none; }
 .experience-item__body { display: flex; flex-flow: column nowrap; flex: 1 1 50%; gap: var(--space-2); min-width: 0; }
 .experience-item__dates { align-self: flex-end; }
 .experience-item__text { text-align: justify; hyphens: auto; }
-.experience-item__image { flex: 1 1 50%; min-width: 0; max-width: 50%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.experience-item__media { display: flex; flex-flow: column nowrap; flex: 1 1 50%; gap: var(--space-1); min-width: 0; max-width: 50%; }
+.experience-item__image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.experience-item__image--fallback {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+  border: 0;
+}
+.experience-item__credit { font-size: var(--size-small); text-align: right; }
 
 .panel {
   display: flex;
@@ -673,9 +764,12 @@ app-puzzle > :last-child .piece__knob { display: none; }
 }
 
 @media (max-width: 760px) {
+  .profile-layout { flex-flow: column nowrap; gap: var(--space-4); }
+  .side-menu { position: static; flex: 0 0 auto; flex-flow: row wrap; width: 100%; }
+  .side-menu__title { width: 100%; }
   .document-card__preview { display: none; }
   .experience-item, .experience-item--reverse { flex-flow: column-reverse nowrap; align-items: stretch; gap: var(--space-4); }
-  .experience-item__image { flex: 0 0 auto; max-width: 100%; width: 100%; }
+  .experience-item__media { flex: 0 0 auto; max-width: 100%; width: 100%; }
   .project-card--horizontal { flex-flow: column nowrap; }
   .project-card--horizontal .project-card__image { flex: 0 0 auto; width: 100%; }
 }
@@ -683,7 +777,5 @@ app-puzzle > :last-child .piece__knob { display: none; }
 @media (max-width: 560px) {
   :root { --carousel-card-width: 240px; }
   .header__inner { padding: 0 var(--space-3); }
-  .header__link { padding: 0 var(--space-2); }
-  .header__link::after { right: var(--space-2); left: var(--space-2); }
   .header__name { display: none; }
 }

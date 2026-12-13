@@ -1,4 +1,5 @@
 import type { NewDocumentBlock } from '../../models/DocumentBlock';
+import type { NewEducation } from '../../models/Education';
 import type { NewExperience } from '../../models/Experience';
 import type { NewLandingSection } from '../../models/Landing';
 import type { NewLanguage } from '../../models/Language';
@@ -24,6 +25,8 @@ export const EXPERIENCE_SEED: readonly NewExperience[] = [
     endDate: '2021-12-31',
     datePrecision: 'year',
     image: '/experience/hotusa.jpg',
+    imageCredit: null,
+    imageSourceUrl: null,
     position: 1,
   },
   {
@@ -36,6 +39,8 @@ export const EXPERIENCE_SEED: readonly NewExperience[] = [
     endDate: '2022-12-31',
     datePrecision: 'year',
     image: '/experience/bar-parada.jpg',
+    imageCredit: null,
+    imageSourceUrl: null,
     position: 2,
   },
   {
@@ -48,6 +53,8 @@ export const EXPERIENCE_SEED: readonly NewExperience[] = [
     endDate: '2024-12-31',
     datePrecision: 'year',
     image: '/experience/hotel-vilaseco.jpg',
+    imageCredit: null,
+    imageSourceUrl: null,
     position: 3,
   },
   {
@@ -60,6 +67,8 @@ export const EXPERIENCE_SEED: readonly NewExperience[] = [
     endDate: '2026-06-01',
     datePrecision: 'month',
     image: '/experience/big-formacion.jpg',
+    imageCredit: null,
+    imageSourceUrl: null,
     position: 4,
   },
 ];
@@ -69,16 +78,36 @@ export const DOCUMENTS_SEED: readonly NewDocumentBlock[] = [
 ];
 
 export const LANGUAGES_SEED: readonly NewLanguage[] = [
-  { name: 'Castellano', level: 'Nativo', position: 1 },
-  { name: 'Gallego', level: 'CELGA C4', position: 2 },
-  { name: 'Inglés', level: 'B1', position: 3 },
+  { name: 'Castellano', level: 'Nativo', proficiency: 100, position: 1 },
+  { name: 'Gallego', level: 'CELGA C4', proficiency: 100, position: 2 },
+  { name: 'Inglés', level: 'B1', proficiency: 70, position: 3 },
 ];
 
 /** Secciones de la página principal del perfil del propietario, en orden. */
 export const PROFILE_SECTIONS_SEED: readonly NewProfileSection[] = [
   { type: 'projects', position: 1 },
   { type: 'experience', position: 2 },
-  { type: 'languages', position: 3 },
+  { type: 'education', position: 3 },
+  { type: 'languages', position: 4 },
+];
+
+/** Formación del propietario, en orden cronológico. */
+export const EDUCATION_SEED: readonly NewEducation[] = [
+  { title: 'Bachillerato', institution: 'Seminario Diocesano de Lugo', startDate: '2017-09-01', endDate: '2019-06-30', datePrecision: 'month' },
+  {
+    title: 'FP Dual Superior de Desarrollo de Aplicaciones Web (DAW)',
+    institution: 'IES Val do Asma, Chantada',
+    startDate: '2019-09-01',
+    endDate: '2021-06-30',
+    datePrecision: 'month',
+  },
+  {
+    title: 'FP Superior de Desarrollo de Aplicaciones Multiplataforma (DAM)',
+    institution: 'IES San Mamede, Maceda',
+    startDate: '2024-09-01',
+    endDate: '2026-01-31',
+    datePrecision: 'month',
+  },
 ];
 
 /** Contenido de la página de inicio. */

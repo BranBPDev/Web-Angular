@@ -25,8 +25,10 @@ Una plataforma de búsqueda de empleo con dos caras: cada candidato tiene un per
 | Página de inicio genérica | Hecho |
 | Perfil público por usuario (proyectos, experiencia, idiomas, documentos) | Hecho |
 | Datos de cada perfil en la base de datos | Hecho |
-| IA que monta las secciones del perfil a partir del currículum y los enlaces | Previsto |
-| Asistente que envía correos a las empresas que encajan con el trabajo buscado | Previsto |
+| Analizador propio que monta las secciones del perfil a partir de los documentos (currículum, títulos) | Hecho (ver [IA propia](ia-propia.md)) |
+| Que el analizador lea también enlaces (LinkedIn, InfoJobs) y más tipos de documento | Previsto |
+| Bot que envía correos como demandante de empleo | En pruebas (solo a una dirección de pruebas) |
+| Asistente que elige a qué empresas escribir | Previsto |
 | Perfil de empresa, con ofertas de pago por anuncio | Previsto |
 | CMS propio (colores, fuentes, archivos y componentes) | Previsto |
 

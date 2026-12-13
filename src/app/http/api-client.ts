@@ -29,6 +29,17 @@ export class ApiClient {
     return this.request(this.http.post<T>(this.baseUrl + path, body));
   }
 
+  /** Sube un archivo tal cual: el nombre viaja en la cabecera X-File-Name. */
+  postFile<T>(path: string, file: File): Promise<T> {
+    return this.request(
+      this.http.post<T>(this.baseUrl + path, file, { headers: { 'Content-Type': file.type, 'X-File-Name': encodeURIComponent(file.name) } }),
+    );
+  }
+
+  getBlob(path: string): Promise<Blob> {
+    return this.request(this.http.get(this.baseUrl + path, { responseType: 'blob' }));
+  }
+
   private async request<T>(request: Observable<T>): Promise<T> {
     try {
       return await firstValueFrom(request);

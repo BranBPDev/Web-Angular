@@ -1,0 +1,520 @@
+{
+ "name": "curriculum-bran",
+ "lines": [
+  {
+   "text": "PERFIL",
+   "bold": true,
+   "size": 11,
+   "label": "H_OTHER"
+  },
+  {
+   "text": "Desarrollador de aplicaciones web y",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "multiplataforma con una gran pasión",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "por la tecnología y la programación.",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "Con experiencia práctica en el",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "desarrollo participando en proyectos",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "reales (como Hotusa y Big Formación)",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "y proyectos propios en GitHub. Mi",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "paso por la hostelería me ha",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "aportado versatilidad, capacidad de",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "adaptación y trato cercano. Me",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "encanta mantenerme actualizado y",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "disfruto creando soluciones",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "tecnológicas eficientes.",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "CONTACTO",
+   "bold": true,
+   "size": 11,
+   "label": "H_OTHER"
+  },
+  {
+   "text": "TELÉFONO:",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "689 187 523",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "CORREO ELECTRÓNICO:",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "bouzaspradobran@gmail.com",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "GitHub:",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "github.com/BranBPDev",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "LINKEDIN:",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "linkedin.com/in/bran-bouzas-prado-",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "0865b6240",
+   "bold": false,
+   "size": 9,
+   "label": "OTHER"
+  },
+  {
+   "text": "IDIOMAS",
+   "bold": true,
+   "size": 11,
+   "label": "H_LANG"
+  },
+  {
+   "text": "Castellano: Nativo",
+   "bold": true,
+   "size": 9,
+   "label": "LANG"
+  },
+  {
+   "text": "Gallego: CELGA C4",
+   "bold": true,
+   "size": 9,
+   "label": "LANG"
+  },
+  {
+   "text": "Inglés: B1",
+   "bold": true,
+   "size": 9,
+   "label": "LANG"
+  },
+  {
+   "text": "BRAN",
+   "bold": false,
+   "size": 48,
+   "label": "OTHER"
+  },
+  {
+   "text": "BOUZAS",
+   "bold": false,
+   "size": 48,
+   "label": "OTHER"
+  },
+  {
+   "text": "PRADO",
+   "bold": false,
+   "size": 48,
+   "label": "OTHER"
+  },
+  {
+   "text": "EXPERIENCIA LABORAL",
+   "bold": true,
+   "size": 11,
+   "label": "H_EXP"
+  },
+  {
+   "text": "Front-end Web Developer (Prácticas de Ciclo Dual)",
+   "bold": true,
+   "size": 9,
+   "label": "TITLE"
+  },
+  {
+   "text": "Hotusa, Chantada, Lugo",
+   "bold": true,
+   "size": 9,
+   "label": "ORG"
+  },
+  {
+   "text": "2020 – 2021",
+   "bold": false,
+   "size": 9,
+   "label": "DATE"
+  },
+  {
+   "text": "Desarrollo y maquetación de interfaces web participando",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "directamente en el proyecto de la plataforma principal de Eurostars",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "Hotels eurostarshotels.com/ junto al equipo de desarrollo.",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "Colaboración en la optimización de la experiencia de usuario,",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "resolución de incidencias de código y aplicación de metodologías de",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "trabajo en equipo en entorno profesional real.",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "Camarero",
+   "bold": true,
+   "size": 9,
+   "label": "TITLE"
+  },
+  {
+   "text": "Bar Parada, Chantada, Lugo",
+   "bold": true,
+   "size": 9,
+   "label": "ORG"
+  },
+  {
+   "text": "2021 - 2022",
+   "bold": false,
+   "size": 9,
+   "label": "DATE"
+  },
+  {
+   "text": "Atención al cliente en un entorno dinámico y de cara al público.",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "Gestión de pedidos, resolución rápida de incidencias, trabajo bajo",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "presión y fomento de un trato cordial y cercano, desarrollando una",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "gran capacidad de comunicación y adaptabilidad.",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "Camarero",
+   "bold": true,
+   "size": 9,
+   "label": "TITLE"
+  },
+  {
+   "text": "Hotel Vilaseco, Chantada, Lugo",
+   "bold": true,
+   "size": 9,
+   "label": "ORG"
+  },
+  {
+   "text": "2022 - 2024",
+   "bold": false,
+   "size": 9,
+   "label": "DATE"
+  },
+  {
+   "text": "Servicio de sala y atención a huéspedes en un entorno hostelero",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "dinámico. Gestión eficaz de pedidos, resolución eficiente de",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "incidencias diarias, trabajo bajo presión y excelente trato al cliente,",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "potenciando las habilidades de comunicación y adaptabilidad.",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "Full Stack Web Developer (Prácticas)",
+   "bold": true,
+   "size": 9,
+   "label": "TITLE"
+  },
+  {
+   "text": "BIG Formación, Parque Tecnológico de Ourense",
+   "bold": true,
+   "size": 9,
+   "label": "ORG"
+  },
+  {
+   "text": "Febrero 2026 – Junio 2026",
+   "bold": false,
+   "size": 9,
+   "label": "DATE"
+  },
+  {
+   "text": "Desarrollo y mantenimiento de aplicaciones web, encargándome",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "tanto del front-end como del back-end. Participación activa en el",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "diseño y programación del sitio web de Creiss creiss.es/ en",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "colaboración con el equipo técnico. Implementación de nuevas",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "funcionalidades, pruebas de código y control de versiones.",
+   "bold": false,
+   "size": 9,
+   "label": "DESC"
+  },
+  {
+   "text": "FORMACIÓN ACADÉMICA",
+   "bold": true,
+   "size": 11,
+   "label": "H_EDU"
+  },
+  {
+   "text": "Seminario Diocesano de Lugo",
+   "bold": true,
+   "size": 9,
+   "label": "ORG"
+  },
+  {
+   "text": "Septiembre de 2017 - Junio de 2019",
+   "bold": false,
+   "size": 9,
+   "label": "DATE"
+  },
+  {
+   "text": "Bachillerato",
+   "bold": false,
+   "size": 9,
+   "label": "TITLE"
+  },
+  {
+   "text": "IES Val do Asma, Chantada",
+   "bold": true,
+   "size": 9,
+   "label": "ORG"
+  },
+  {
+   "text": "Septiembre de 2019 - Junio de 2021",
+   "bold": false,
+   "size": 9,
+   "label": "DATE"
+  },
+  {
+   "text": "FP Dual Superior de Desarrollo de Aplicaciones Web (DAW)",
+   "bold": false,
+   "size": 9,
+   "label": "TITLE"
+  },
+  {
+   "text": "IES San Mamede, Maceda",
+   "bold": true,
+   "size": 9,
+   "label": "ORG"
+  },
+  {
+   "text": "Septiembre de 2024 - Enero de 2026",
+   "bold": false,
+   "size": 9,
+   "label": "DATE"
+  },
+  {
+   "text": "FP Superior de Desarrollo de Aplicaciones Multiplataforma (DAM)",
+   "bold": false,
+   "size": 9,
+   "label": "TITLE"
+  }
+ ],
+ "expected": {
+  "experience": [
+   {
+    "company": "Hotusa",
+    "role": "Front-end Web Developer (Prácticas de Ciclo Dual)",
+    "location": "Chantada, Lugo",
+    "description": "",
+    "startDate": "2020-01-01",
+    "endDate": "2021-12-31",
+    "datePrecision": "year"
+   },
+   {
+    "company": "Bar Parada",
+    "role": "Camarero",
+    "location": "Chantada, Lugo",
+    "description": "",
+    "startDate": "2021-01-01",
+    "endDate": "2022-12-31",
+    "datePrecision": "year"
+   },
+   {
+    "company": "Hotel Vilaseco",
+    "role": "Camarero",
+    "location": "Chantada, Lugo",
+    "description": "",
+    "startDate": "2022-01-01",
+    "endDate": "2024-12-31",
+    "datePrecision": "year"
+   },
+   {
+    "company": "BIG Formación",
+    "role": "Full Stack Web Developer (Prácticas)",
+    "location": "Parque Tecnológico de Ourense",
+    "description": "",
+    "startDate": "2026-02-01",
+    "endDate": "2026-06-30",
+    "datePrecision": "month"
+   }
+  ],
+  "education": [
+   {
+    "title": "Bachillerato",
+    "institution": "Seminario Diocesano de Lugo",
+    "startDate": "2017-09-01",
+    "endDate": "2019-06-30",
+    "datePrecision": "month"
+   },
+   {
+    "title": "FP Dual Superior de Desarrollo de Aplicaciones Web (DAW)",
+    "institution": "IES Val do Asma, Chantada",
+    "startDate": "2019-09-01",
+    "endDate": "2021-06-30",
+    "datePrecision": "month"
+   },
+   {
+    "title": "FP Superior de Desarrollo de Aplicaciones Multiplataforma (DAM)",
+    "institution": "IES San Mamede, Maceda",
+    "startDate": "2024-09-01",
+    "endDate": "2026-01-31",
+    "datePrecision": "month"
+   }
+  ],
+  "languages": [
+   {
+    "name": "Castellano",
+    "level": "Nativo"
+   },
+   {
+    "name": "Gallego",
+    "level": "CELGA C4"
+   },
+   {
+    "name": "Inglés",
+    "level": "B1"
+   }
+  ]
+ }
+}

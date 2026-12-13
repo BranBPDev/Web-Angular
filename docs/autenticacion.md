@@ -107,6 +107,10 @@ Hay dos roles: `user` (usuario común, el valor por defecto) y `admin`.
 | POST | `/api/account/password/request` | Sesión | Solicitar cambio de contraseña |
 | POST | `/api/account/password/resend` | Sesión | Reenviar el código del cambio |
 | POST | `/api/account/password/confirm` | Sesión | Confirmar el cambio con el código |
+| GET | `/api/files/<id>` | Público | Documento que su dueño muestra (ver [Documentos e IA](documentos-ia.md)) |
+| GET | `/api/account/files` | Sesión | Documentos del usuario |
+| POST | `/api/account/files`, `/analysis`, `/visibility`, `/delete` | Sesión | Gestión de documentos y datos extraídos |
+| POST | `/api/account/outreach/test` | Administrador | Correo de prueba del bot (ver [Correos del bot](correos.md)) |
 | GET | `/api/admin/check` | Administrador | Comprobar el rol en el servidor |
 
 ---

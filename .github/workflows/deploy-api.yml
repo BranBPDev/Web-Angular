@@ -37,6 +37,15 @@ jobs:
         env:
           NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
 
+      - name: Crear el almacén de archivos (si no existe)
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: api
+          command: r2 bucket create branbp-files
+
       - name: Desplegar Worker y cargar secretos
         uses: cloudflare/wrangler-action@v3
         with:

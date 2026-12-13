@@ -43,9 +43,16 @@ Cada migración es una clase que implementa `Migration` (`id`, `description` y `
 | `M011ProfileSections` | Secciones de la página principal de cada perfil |
 | `M012Landing` | Contenido de la página de inicio |
 | `M013BackfillSlugs` | Datos: direcciones para los usuarios que ya existían |
+| `M014UserFiles` | Documentos subidos por los usuarios |
+| `M015Education` | Formación académica |
+| `M016DerivedContent` | Origen de los datos (manual o IA), nivel de idiomas, créditos de imagen y documentos en base de datos |
+| `M017BackfillLanguageLevels` | Datos: nivel numérico de los idiomas y orden de las secciones |
+| `M018Outreach` | Registro de los correos del bot (se eliminó en la M019: no se guardan) |
+| `M019FilesInStorage` | Los archivos pasan al almacén; la base de datos solo guarda sus datos |
+| `M020RecalculateLanguageLevels` | Datos: escala corregida del nivel de idiomas |
 
 Son idempotentes, así que funcionan igual en una base nueva y en una ya existente.
-Para un cambio nuevo se crea una clase `M014…` y se añade al final de la lista.
+Para un cambio nuevo se crea una clase `M021…` y se añade al final de la lista.
 
 ---
 
@@ -78,7 +85,9 @@ ejecuta `npm run user:role`, que usa `UserDao.updateRole`.
 | `verification_codes` | `VerificationCode` | Códigos enviados por correo, por finalidad |
 | `projects` | `Project` | Proyectos de un usuario (`user_id`) |
 | `experiences` | `Experience` | Experiencia de un usuario (`user_id`) |
-| `languages` | `Language` | Idiomas de un usuario (`user_id`) |
+| `languages` | `Language` | Idiomas de un usuario (`user_id`), con nivel de 0 a 100 |
+| `education` | `Education` | Formación de un usuario (`user_id`) |
+| `user_files` | `UserFile`, `StoredFile` | Datos de los documentos subidos (nombre, tamaño, estado, dónde están guardados). El contenido está en el almacén de archivos |
 | `document_blocks` | `DocumentBlock` | Títulos y archivos de un usuario (`user_id`) |
 | `profile_sections` | `ProfileSectionType` | Secciones de la página principal de un usuario, con orden y visibilidad |
 | `landing_sections` y `landing_items` | `LandingSection`, `LandingItem` | Contenido de la página de inicio |

@@ -1,0 +1,12 @@
+{
+  "name": "branbp-ai",
+  "private": true,
+  "description": "Entrenamiento y pruebas del analizador de documentos de branbp.com",
+  "scripts": {
+    "train": "tsx train.ts",
+    "inspect": "tsx inspect.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0"
+  }
+}

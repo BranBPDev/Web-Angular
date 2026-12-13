@@ -4,6 +4,7 @@ on:
   push:
     branches: [ main ]
     paths-ignore:
+      - 'ai/**'
       - 'testing/**'
       - 'docs/**'
       - 'database/**'
