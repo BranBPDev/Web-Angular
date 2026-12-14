@@ -41,4 +41,6 @@ Cómo se publica la web y la API.
 Secretos de la API: `NEON_DATABASE_URL`, `JWT_SECRET`, `RESEND_API_KEY` y `GOOGLE_CLIENT_ID`. No hay claves de servicios de IA: el análisis
 de documentos es propio y se hace en el navegador.
 
-La API usa además un almacén de archivos (Cloudflare R2, bucket `branbp-files`). Ver [Documentos y datos](documentos-ia.md).
+La API usa además un almacén de archivos (Cloudflare R2, bucket `branbp-files`), que es opcional en el despliegue. Ver [Documentos y datos](documentos-ia.md).
+
+La publicación en GitHub Pages se reintenta una vez si la cola de GitHub se atasca. Mientras se despliega, la web sigue sirviendo la versión anterior.

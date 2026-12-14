@@ -32,7 +32,7 @@ import { ResendEmailSender } from './managers/EmailSender';
 import { EmailTemplates } from './managers/EmailTemplates';
 import { ExtractionValidator } from './managers/ExtractionValidator';
 import { FileManager } from './managers/FileManager';
-import { R2FileStorage } from './managers/FileStorage';
+import { R2FileStorage, UnavailableFileStorage } from './managers/FileStorage';
 import { GoogleIdentityVerifier } from './managers/GoogleIdentityVerifier';
 import { ImageSearchManager } from './managers/ImageSearchManager';
 import { LandingManager } from './managers/LandingManager';
@@ -77,7 +77,7 @@ export class App {
     const accountManager = new AccountManager(users, passwords, codes, mailer, templates);
     const profileManager = new ProfileManager(users, projects, experiences, education, languages, documents, sections);
     const builder = new ProfileBuilder(experiences, education, languages, sections, new ImageSearchManager());
-    const fileManager = new FileManager(new UserFileDao(db), documents, new R2FileStorage(env.FILES), new ExtractionValidator(), builder);
+    const fileManager = new FileManager(new UserFileDao(db), documents, env.FILES ? new R2FileStorage(env.FILES) : new UnavailableFileStorage(), new ExtractionValidator(), builder);
     const outreachManager = new OutreachManager(profileManager, mailer, templates, new OutreachComposer(), env.SITE_URL);
     const landingManager = new LandingManager(new LandingDao(db));
 

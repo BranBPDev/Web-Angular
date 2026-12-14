@@ -37,14 +37,20 @@ jobs:
         env:
           NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
 
-      - name: Crear el almacén de archivos (si no existe)
-        continue-on-error: true
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: api
-          command: r2 bucket create branbp-files
+      - name: Preparar el almacén de archivos (R2)
+        working-directory: api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler r2 bucket create branbp-files || true
+          if npx wrangler r2 bucket list | grep -q "branbp-files"; then
+            # El bucket existe: se enlaza con la API
+            sed -i 's|^\(\s*"routes".*\)$|\1\n  "r2_buckets": [{ "binding": "FILES", "bucket_name": "branbp-files" }],|' wrangler.jsonc
+            echo "Almacén de archivos disponible."
+          else
+            echo "::warning title=Almacén de archivos::No existe el bucket 'branbp-files' de Cloudflare R2. La API se despliega igualmente, pero sin subida de documentos. Activa R2 en Cloudflare y vuelve a lanzar este workflow."
+          fi
 
       - name: Desplegar Worker y cargar secretos
         uses: cloudflare/wrangler-action@v3

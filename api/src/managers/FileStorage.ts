@@ -1,3 +1,5 @@
+import { HttpError } from '../core/errors';
+
 export interface StoredObject {
   body: ReadableStream<Uint8Array>;
   size: number;
@@ -25,5 +27,24 @@ export class R2FileStorage implements FileStorage {
 
   async delete(key: string): Promise<void> {
     await this.bucket.delete(key);
+  }
+}
+
+/** Se usa mientras no exista el almacén: la API funciona y la subida de documentos avisa de que aún no está disponible. */
+export class UnavailableFileStorage implements FileStorage {
+  private fail(): never {
+    throw new HttpError(503, 'STORAGE_UNAVAILABLE', 'El almacén de archivos todavía no está disponible.');
+  }
+
+  put(): Promise<void> {
+    return this.fail();
+  }
+
+  get(): Promise<StoredObject | null> {
+    return this.fail();
+  }
+
+  delete(): Promise<void> {
+    return this.fail();
   }
 }

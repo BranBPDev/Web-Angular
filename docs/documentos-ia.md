@@ -61,11 +61,13 @@ proveedor, solo hay que escribir otra clase que cumpla ese contrato.
 
 ## Almacén de archivos (Cloudflare R2)
 
-La API usa un bucket de R2 llamado `branbp-files` (binding `FILES` en `api/wrangler.jsonc`).
+La API usa un bucket de R2 llamado `branbp-files` (binding `FILES`). El binding se añade solo en el despliegue, y solo si el bucket existe:
 
-- El workflow de la API intenta crearlo en cada despliegue; si ya existe, no pasa nada.
-- Si el token de Cloudflare no tiene permiso para crear buckets, se crea a mano una vez: Cloudflare, R2, Create bucket, `branbp-files`.
-- R2 incluye 10 GB gratuitos. Cloudflare puede pedir activar R2 en la cuenta (y un método de pago) antes de usarlo.
+- El workflow de la API intenta crear el bucket y, si existe, lo enlaza con la API.
+- Si no existe (porque R2 no está activado en la cuenta de Cloudflare o el token no tiene permiso), la API se despliega igualmente,
+  el workflow muestra un aviso y la subida de documentos responde que el almacén todavía no está disponible. El resto de la web funciona.
+- Para activarlo: en Cloudflare, R2, activar el servicio (puede pedir un método de pago; los primeros 10 GB son gratuitos) y volver a
+  lanzar el workflow de la API. No hay que tocar el código.
 
 ---
 
