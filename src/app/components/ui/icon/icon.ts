@@ -1,6 +1,9 @@
 import { Component, input } from '@angular/core';
 
 export const ICON_NAMES = [
+  'send',
+  'x',
+  'message-circle',
   'eye',
   'eye-off',
   'user',

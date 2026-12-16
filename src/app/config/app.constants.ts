@@ -30,11 +30,13 @@ export const CAROUSEL = {
 
 /** Efecto de las piezas del puzle: separación inicial, tramo de scroll en el que se juntan y suavizado del movimiento. */
 export const PUZZLE = {
-  maxGap: 160, // separación máxima entre dos piezas (px)
-  maxGapViewport: 0.22, // y como mucho este porcentaje del alto de la pantalla
+  maxDistance: 160, // separación máxima entre dos piezas seguidas (px)
+  maxDistanceViewport: 0.22, // y como mucho este porcentaje del alto de la pantalla
   startAt: 0.95, // la pieza empieza a acercarse cuando su borde superior está al 95 % del alto de pantalla
   joinedAt: 0.6, // y queda encajada cuando llega al 60 %
   minScroll: 0.35, // scroll mínimo (en alturas de pantalla) para juntar una pieza, aunque ya esté a la vista
   smoothingMs: 150, // inercia del movimiento: cuanto mayor, más suave y lento
   tilt: 1.8, // inclinación máxima (grados) de una pieza separada
+  tiltReach: 14, // pero una pieza alta nunca se desplaza hacia los lados más de estos píxeles al inclinarse
+  fadeDistance: 14, // por debajo de esta separación (px) la cuerda y sus anillas se desvanecen del todo
 } as const;

@@ -47,6 +47,7 @@ src/
       form/                    form-field
       auth/                    auth-card
       landing/                 landing-hero, landing-cards, landing-banner
+      assistant/               assistant (botón circular y chat)
       profile/                 projects-carousel, project-card, experience-section, education-section, languages-section, profile-sidebar
       projects/                project-list
       experience/              experience-list, experience-item

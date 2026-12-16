@@ -67,7 +67,7 @@ de saltar. Así se ve fluido incluso con la rueda del ratón, que avanza a salto
 
 | Ajuste | Dónde |
 |---|---|
-| Separación máxima, tramo de scroll, inercia e inclinación | `PUZZLE` en `src/app/config/app.constants.ts` |
+| Separación máxima, tramo de scroll, inercia, inclinación y desvanecimiento de las cuerdas | `PUZZLE` en `src/app/config/app.constants.ts` |
 | Tamaño del saliente y del hueco | `--knob-w` y `--knob-h` en `src/styles.css` |
 | Distancia de las cuerdas al borde | `--rope-inset` |
 | Colores de la cuerda y de las anillas | `--rope-a`, `--rope-b` y `--rope-ring` |
@@ -79,8 +79,13 @@ Con "reducir movimiento" activado en el sistema, las piezas aparecen ya encajada
 
 ## Cómo funciona por dentro
 
+Cada pieza tiene su separación con la anterior. Lo que baja una pieza es la suma de las separaciones hasta ella, de modo que dos piezas
+ya juntas se mueven siempre a la vez. La inclinación está limitada para que una pieza alta nunca se desplace de lado más de unos
+píxeles, y la cuerda y sus anillas se desvanecen del todo antes de encajar: no queda ningún resto.
+
+
 `app-piece` dibuja el hueco, el saliente y cuatro anclajes con SVG y CSS. `app-puzzle` escucha el scroll y, en cada
 fotograma, calcula la separación objetivo de cada pieza a partir de su posición real en la página (medida en su contenedor,
-que no se mueve) y la acerca con inercia. La separación se escribe en `--gap` y la inclinación en `--tilt`. Las cuerdas las
+que no se mueve) y la acerca con inercia. Lo que baja cada pieza se escribe en `--lift` y su inclinación en `--tilt`. Las cuerdas las
 crea y coloca el propio componente, leyendo la posición de los anclajes. Las piezas anteriores quedan por encima de las
 siguientes (`z-index` descendente), de modo que el saliente cubre el hueco al encajar.

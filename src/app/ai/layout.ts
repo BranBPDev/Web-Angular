@@ -6,10 +6,10 @@ function columnSplit(items: TextItem[], pageWidth: number): number | null {
   if (starts.length < 12) return null;
 
   // Mayor hueco entre los puntos donde empieza el texto: separa columnas, no palabras (que están a pocos puntos).
-  let best: { gap: number; at: number; left: number } | null = null;
+  let best: { width: number; at: number; left: number } | null = null;
   for (let i = 1; i < starts.length; i++) {
-    const gap = starts[i]! - starts[i - 1]!;
-    if (gap > pageWidth * 0.05 && (!best || gap > best.gap)) best = { gap, at: starts[i]! - 3, left: i };
+    const width = starts[i]! - starts[i - 1]!;
+    if (width > pageWidth * 0.05 && (!best || width > best.width)) best = { width, at: starts[i]! - 3, left: i };
   }
   if (!best) return null;
 
@@ -24,8 +24,8 @@ function joinItems(items: TextItem[]): string {
   let text = '';
   let previous: TextItem | null = null;
   for (const item of [...items].sort((a, b) => a.x - b.x)) {
-    const gap = previous ? item.x - (previous.x + previous.width) : 0;
-    const needsSpace = previous !== null && gap > item.size * 0.12 && !text.endsWith(' ') && !item.text.startsWith(' ');
+    const distance = previous ? item.x - (previous.x + previous.width) : 0;
+    const needsSpace = previous !== null && distance > item.size * 0.12 && !text.endsWith(' ') && !item.text.startsWith(' ');
     text += (needsSpace ? ' ' : '') + item.text;
     previous = item;
   }

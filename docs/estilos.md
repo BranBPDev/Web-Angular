@@ -13,7 +13,7 @@ Sistema de diseño de `src/styles.css`, el único archivo de estilos de la web.
 ## Principios
 
 - Un solo archivo. En producción Angular lo minifica (`angular.json`, `optimization.styles.minify`) y lo sirve como un único CSS.
-- Solo `display: flex`, con `flex-flow`, `align-items` y `justify-content`. No se usa `grid`.
+- La maquetación usa solo `display: flex`, `flex-flow`, `align-items` y `justify-content`. No se usa `grid`, ni `gap`, ni `flex` (grow, shrink, basis): los espacios son márgenes y los tamaños son anchos y alturas.
 - Ningún valor repetido a mano: colores, tamaños de texto, espaciados y medidas son variables en `:root`.
 - Los elementos host de los componentes (`app-*`) se declaran como contenedores flex en la sección Base.
 
