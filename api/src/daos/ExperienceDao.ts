@@ -77,6 +77,20 @@ export class ExperienceDao extends BaseDao {
     return row?.id ?? '';
   }
 
+  /** Claves (empresa en minúsculas y año de inicio) de las experiencias que ya tiene el usuario. */
+  async existingKeys(userId: string): Promise<Set<string>> {
+    const rows = await this.db.query<{ title: string; year: number }>(
+      'select lower(title) as title, extract(year from start_date)::int as year from experiences where user_id = $1',
+      [userId],
+    );
+    return new Set(rows.map((row) => `${row.title}|${row.year}`));
+  }
+
+  /** Experiencias generadas desde un documento que todavía no tienen imagen. */
+  listWithoutImage(userId: string): Promise<{ id: string; title: string }[]> {
+    return this.db.query<{ id: string; title: string }>("select id, title from experiences where user_id = $1 and source = 'ai' and image is null", [userId]);
+  }
+
   async setImage(id: string, image: string, credit: string, sourceUrl: string): Promise<void> {
     await this.db.query('update experiences set image = $2, image_credit = $3, image_source_url = $4, updated_at = now() where id = $1', [
       id,

@@ -52,6 +52,11 @@ export class FileController {
     return jsonResponse({ file: await this.files.saveAnalysis(user, params['id'] ?? '', { data: body['data'], error: body['error'] }) });
   };
 
+  images = async (request: Request): Promise<Response> => {
+    const user = await this.authorizer.requireUser(request);
+    return jsonResponse({ found: await this.files.completeImages(user) });
+  };
+
   setVisibility = async (request: Request, params: RouteParams): Promise<Response> => {
     const user = await this.authorizer.requireUser(request);
     const body = await readJson(request);

@@ -13,7 +13,7 @@ Cada usuario tiene un perfil público con dirección propia y con su propio cont
 ## Dirección propia
 
 Cada usuario tiene un `slug` único, que se genera al registrarse a partir de su nombre o de su correo, y su perfil está en
-`/u/<slug>`. Se muestra en `/account` y en el menú de usuario (Mi perfil).
+`/profile?u=<slug>`. Se muestra en `/account` y en el menú de usuario (Mi perfil).
 
 Solo son visibles los perfiles de usuarios con el correo verificado. Si la dirección no existe, se muestra un aviso.
 
@@ -51,12 +51,12 @@ sustituyen o se borran solo esos datos; lo que el usuario tenía de otra forma n
 
 | Página | Contenido |
 |---|---|
-| `/u/<slug>` | Las secciones activas de `profile_sections`, como piezas del puzle y en su orden |
-| `/u/<slug>/projects` | Proyectos, una tarjeta por fila |
-| `/u/<slug>/experience` | Experiencia laboral |
-| `/u/<slug>/education` | Formación |
-| `/u/<slug>/languages` | Idiomas |
-| `/u/<slug>/documents` | Documentos: ver, descargar e imprimir |
+| `/profile?u=<slug>` | Las secciones activas de `profile_sections`, como piezas del puzle y en su orden |
+| `/profile/projects?u=<slug>` | Proyectos, una tarjeta por fila |
+| `/profile/experience?u=<slug>` | Experiencia laboral |
+| `/profile/education?u=<slug>` | Formación |
+| `/profile/languages?u=<slug>` | Idiomas |
+| `/profile/documents?u=<slug>` | Documentos: ver, descargar e imprimir |
 
 El menú lateral del perfil solo enlaza a las páginas para las que tiene datos. La cabecera de la web no cambia.
 

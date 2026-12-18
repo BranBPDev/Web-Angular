@@ -25,6 +25,11 @@ export class FilesDao {
     return (await this.api.post<{ file: UserFile }>(`/account/files/${id}/analysis`, result)).file;
   }
 
+  /** Busca las imágenes de las empresas de la experiencia. Tarda, por eso no se espera: se pide aparte. */
+  async completeImages(): Promise<void> {
+    await this.api.post<unknown>('/account/profile/images', {});
+  }
+
   async setVisible(id: string, visible: boolean): Promise<UserFile> {
     return (await this.api.post<{ file: UserFile }>(`/account/files/${id}/visibility`, { visible })).file;
   }

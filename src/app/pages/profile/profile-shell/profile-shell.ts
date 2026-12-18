@@ -6,7 +6,10 @@ import { Piece } from '../../../components/ui/piece/piece';
 import { Puzzle } from '../../../components/ui/puzzle/puzzle';
 import { ProfileManager } from '../../../managers/profile.manager';
 
-/** Carga el perfil de la dirección (/u/<slug>) y muestra sus páginas cuando está listo. */
+/**
+ * Es la misma página para todos los usuarios: carga el perfil que indica el parámetro u (/profile?u=usuario)
+ * y muestra sus páginas cuando está listo.
+ */
 @Component({
   selector: 'app-profile-shell',
   imports: [RouterOutlet, RouterLink, Puzzle, Piece, ProfileSidebar],
@@ -17,10 +20,11 @@ export class ProfileShell {
 
   constructor() {
     inject(ActivatedRoute)
-      .paramMap.pipe(takeUntilDestroyed())
+      .queryParamMap.pipe(takeUntilDestroyed())
       .subscribe((params) => {
-        const slug = params.get('slug');
+        const slug = params.get('u');
         if (slug) void this.profiles.load(slug);
+        else this.profiles.notFound();
       });
   }
 }

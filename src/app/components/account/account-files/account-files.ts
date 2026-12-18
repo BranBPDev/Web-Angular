@@ -21,6 +21,7 @@ export class AccountFiles {
 
   constructor() {
     this.manager.load().catch(() => this.loadFailed.set(true));
+    void import('../../../ai/document-analyzer').catch(() => undefined); // se va descargando mientras el usuario elige el archivo
   }
 
   protected async onFile(event: Event): Promise<void> {
@@ -32,7 +33,7 @@ export class AccountFiles {
     this.notice.set(null);
     await this.upload.run(async () => {
       this.notice.set('Leyendo el documento…');
-      this.notice.set(this.summaryText(await this.manager.upload(file)));
+      this.notice.set(this.summaryText(await this.manager.upload(file, (step) => this.notice.set(step))));
     });
   }
 

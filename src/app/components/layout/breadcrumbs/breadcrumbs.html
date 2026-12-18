@@ -4,7 +4,7 @@
       @if (last) {
         <div class="text-secondary" aria-current="page">{{ crumb.label }}</div>
       } @else {
-        <a class="breadcrumbs__link" [routerLink]="crumb.url">{{ crumb.label }}</a>
+        <a class="breadcrumbs__link" [routerLink]="crumb.url" [queryParams]="crumb.query">{{ crumb.label }}</a>
         <div class="text-secondary" aria-hidden="true">&gt;</div>
       }
     }

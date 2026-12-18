@@ -10,7 +10,7 @@
 
     <div class="landing-hero__actions">
       @if (session.isAuthenticated()) {
-        <a class="btn" [routerLink]="profileLink()">Ver mi perfil</a>
+        <a class="btn" [routerLink]="profile().commands" [queryParams]="profile().queryParams">Ver mi perfil</a>
       } @else {
         <a class="btn" routerLink="/register">Crear cuenta</a>
         <a class="btn btn--ghost" routerLink="/login">Iniciar sesión</a>

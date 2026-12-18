@@ -28,13 +28,13 @@ La barra es un `::after` del enlace; los colores y la transición salen de las v
 
 ## Menú lateral del perfil
 
-Dentro de `/u/<usuario>`, un menú a la izquierda (`app-profile-sidebar`) lleva a cada sección del perfil. Solo muestra las páginas para
+Dentro de `/profile?u=<usuario>`, un menú a la izquierda (`app-profile-sidebar`) lleva a cada sección del perfil. Solo muestra las páginas para
 las que ese perfil tiene datos y marca la actual con una barra y el color principal; en pantallas pequeñas pasa a ser un menú horizontal
 sobre el contenido. Las páginas posibles están en `PROFILE_NAV`, en `src/app/config/nav.config.ts`.
 
 ---|---|
 | Fuera de un perfil | `PLATFORM_NAV` (de momento, vacía) |
-| En `/u/<usuario>` | `PROFILE_NAV` (proyectos, experiencia, formación, idiomas y documentos), solo con las páginas para las que ese perfil tiene datos |
+| En `/profile?u=<usuario>` | `PROFILE_NAV` (proyectos, experiencia, formación, idiomas y documentos), solo con las páginas para las que ese perfil tiene datos |
 
 Ambas listas están en `src/app/config/nav.config.ts`.
 
@@ -61,9 +61,9 @@ Se generan solas a partir de las rutas activas, sin escribirlas una a una.
 | Situación | Resultado |
 |---|---|
 | `/` | No se muestran (solo hay un nivel) |
-| `/u/bran` | Inicio > bran |
-| `/u/bran/projects` | Inicio > bran > Proyectos |
+| `/profile?u=bran` | Inicio > bran |
+| `/profile/projects?u=bran` | Inicio > bran > Proyectos |
 | `/login`, `/register`, `/verify` | No se muestran (no usan `MainLayout`) |
 
-Cada ruta decide su etiqueta con `data.breadcrumb`, que puede ser un texto o una función (la ruta `u/:slug` usa la función
-`(route) => route.params['slug']`). Una ruta sin ese dato no aparece en las migas.
+Cada ruta decide su etiqueta con `data.breadcrumb`, que puede ser un texto o una función (la ruta `profile` usa la función
+`(route) => route.queryParams['u']`). Una ruta sin ese dato no aparece en las migas.

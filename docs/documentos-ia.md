@@ -17,6 +17,9 @@ El usuario sube su currículum o sus títulos, el analizador propio rellena su p
 3. Esos datos se envían al servidor, que los valida y los guarda en el perfil del usuario sin duplicar lo que ya tenía.
 4. Las secciones con datos aparecen en su perfil y en su menú lateral.
 
+La lectura y la subida del archivo se hacen a la vez, y el servidor guarda todos los datos en cuatro fases en paralelo. La búsqueda de
+imágenes de las empresas (`POST /api/account/profile/images`) se pide aparte y no hace esperar al usuario: las imágenes aparecen al terminar.
+
 Si se vuelve a analizar el mismo documento, se sustituyen solo los datos que generó antes. Si se elimina, se borra con sus datos.
 
 ---

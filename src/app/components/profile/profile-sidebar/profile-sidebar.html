@@ -1,7 +1,14 @@
 <div class="side-menu" role="navigation" aria-label="Secciones del perfil">
   <div class="side-menu__title text-label text-break">{{ profile()?.name }}</div>
-  <a class="side-menu__link" [routerLink]="base()" routerLinkActive="side-menu__link--active" [routerLinkActiveOptions]="{ exact: true }">Resumen</a>
-  @for (item of items(); track item.path) {
-    <a class="side-menu__link" [routerLink]="item.path" routerLinkActive="side-menu__link--active">{{ item.label }}</a>
+  <a
+    class="side-menu__link"
+    [routerLink]="base().commands"
+    [queryParams]="base().queryParams"
+    routerLinkActive="side-menu__link--active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    >Resumen</a
+  >
+  @for (item of items(); track item.label) {
+    <a class="side-menu__link" [routerLink]="item.link.commands" [queryParams]="item.link.queryParams" routerLinkActive="side-menu__link--active">{{ item.label }}</a>
   }
 </div>

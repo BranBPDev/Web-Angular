@@ -13,7 +13,7 @@ Hacia dónde va la plataforma. Describe la dirección del producto y deja claro 
 ## Qué es
 
 Una plataforma de búsqueda de empleo con dos caras: cada candidato tiene un perfil público con dirección propia
-(`/u/<usuario>`) y, más adelante, un asistente automático que busca trabajo por él.
+(`/profile?u=<usuario>`) y, más adelante, un asistente automático que busca trabajo por él.
 
 ---
 

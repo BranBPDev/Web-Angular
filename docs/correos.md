@@ -23,6 +23,9 @@ El modo y la dirección de pruebas están en `api/src/config/outreach.ts`.
 
 ## Cómo probarlo
 
+Puede pedírselo al [asistente](asistente.md) ("manda el correo de presentación") o usar el botón del panel de `/account`.
+
+
 En `/account`, un administrador ve el panel **Asistente de búsqueda de empleo** con el botón "Enviar correo de prueba". No hay límite de envíos en este modo.
 
 ---
@@ -35,7 +38,7 @@ El correo lo redacta `OutreachComposer` con los datos del perfil del usuario:
 |---|---|
 | Presentación | "Les escribe el asistente automático de branbp.com, en nombre de <nombre>, que busca empleo como <puesto>" |
 | Datos | Experiencia reciente (hasta tres), formación (hasta dos) e idiomas |
-| Enlace | Botón al perfil completo (`/u/<slug>`) |
+| Enlace | Botón al perfil completo (`/profile?u=<slug>`) |
 | Respuesta | Las respuestas llegan al correo del usuario (`Reply-To`) |
 | Baja | Indica que se responda "BAJA" para no recibir más mensajes |
 

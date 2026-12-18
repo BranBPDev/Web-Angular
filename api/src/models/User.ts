@@ -3,7 +3,7 @@ import type { UserRole } from './Role';
 export interface User {
   id: string;
   email: string;
-  /** Dirección propia del usuario: /u/<slug>. */
+  /** Dirección propia del usuario: /profile?u=<slug>. */
   slug: string;
   name: string | null;
   /** Nulo en las cuentas creadas con Google (no tienen contraseña). */

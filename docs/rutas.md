@@ -15,19 +15,20 @@ Mapa de URL y convención para añadir páginas nuevas. Todas se declaran en `sr
 | URL | Página | Acceso | Cabecera y pie | Migas de pan |
 |---|---|---|---|---|
 | `/` | Inicio de la plataforma | Público | Sí | No (es la página padre) |
-| `/u/<usuario>` | Perfil de un usuario | Público | Sí | Inicio > usuario |
-| `/u/<usuario>/projects` | Sus proyectos | Público | Sí | Inicio > usuario > Proyectos |
-| `/u/<usuario>/experience` | Su experiencia | Público | Sí | Inicio > usuario > Experiencia |
-| `/u/<usuario>/education` | Su formación | Público | Sí | Inicio > usuario > Formación |
-| `/u/<usuario>/languages` | Sus idiomas | Público | Sí | Inicio > usuario > Idiomas |
-| `/u/<usuario>/documents` | Sus documentos | Público | Sí | Inicio > usuario > Documentos |
+| `/profile?u=<usuario>` | Perfil de un usuario | Público | Sí | Inicio > usuario |
+| `/profile/projects?u=<usuario>` | Sus proyectos | Público | Sí | Inicio > usuario > Proyectos |
+| `/profile/experience?u=<usuario>` | Su experiencia | Público | Sí | Inicio > usuario > Experiencia |
+| `/profile/education?u=<usuario>` | Su formación | Público | Sí | Inicio > usuario > Formación |
+| `/profile/languages?u=<usuario>` | Sus idiomas | Público | Sí | Inicio > usuario > Idiomas |
+| `/profile/documents?u=<usuario>` | Sus documentos | Público | Sí | Inicio > usuario > Documentos |
 | `/account` | Mi cuenta | Con sesión | Sí | Inicio > Mi cuenta |
 | `/admin` | Administración | Administrador | Sí | Inicio > Administración |
 | `/login` | Iniciar sesión | Sin sesión | No | No |
 | `/register` | Crear cuenta | Sin sesión | No | No |
 | `/verify` | Verificar correo (`?email=`) | Sin sesión | No | No |
 
-Las rutas que no existen redirigen a `/`.
+El usuario de un perfil se indica con el parámetro `u`: es la misma página para todos, adaptada a cada usuario. Las direcciones antiguas
+(`/u/usuario`) redirigen a la nueva. Las rutas que no existen redirigen a `/`.
 
 ---
 

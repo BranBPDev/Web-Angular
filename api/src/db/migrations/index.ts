@@ -19,6 +19,7 @@ import { M017BackfillLanguageLevels } from './M017BackfillLanguageLevels';
 import { M018Outreach } from './M018Outreach';
 import { M019FilesInStorage } from './M019FilesInStorage';
 import { M020RecalculateLanguageLevels } from './M020RecalculateLanguageLevels';
+import { M021ProfileAddress } from './M021ProfileAddress';
 
 /** Todas las migraciones, en orden. Para un cambio nuevo, se añade una clase y se registra aquí al final. */
 export const MIGRATIONS: readonly Migration[] = [
@@ -42,4 +43,5 @@ export const MIGRATIONS: readonly Migration[] = [
   new M018Outreach(),
   new M019FilesInStorage(),
   new M020RecalculateLanguageLevels(),
+  new M021ProfileAddress(),
 ];

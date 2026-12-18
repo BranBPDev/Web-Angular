@@ -20,7 +20,7 @@
 
         <div class="separator"></div>
 
-        <a class="user-menu__item" role="menuitem" [routerLink]="profileLink()" (click)="close()">
+        <a class="user-menu__item" role="menuitem" [routerLink]="profile().commands" [queryParams]="profile().queryParams" (click)="close()">
           <app-icon name="globe" [size]="16" />Mi perfil
         </a>
         <a class="user-menu__item" role="menuitem" routerLink="/account" (click)="close()">

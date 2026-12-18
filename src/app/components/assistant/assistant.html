@@ -1,37 +1,40 @@
-<div class="assistant">
-  @if (open()) {
-    <div class="assistant__panel" role="dialog" aria-label="Asistente de branbp.com">
-      <div class="assistant__header">
-        <div class="text-heading" role="heading" aria-level="2">Asistente</div>
-        <button type="button" class="icon-button" aria-label="Cerrar el asistente" (click)="toggle()">
-          <app-icon name="x" [size]="18" />
-        </button>
-      </div>
+@if (session.isAuthenticated()) {
+  <div class="assistant">
+    @if (open()) {
+      <div class="assistant__panel" role="dialog" aria-label="Asistente de branbp.com">
+        <div class="assistant__header">
+          <div class="text-heading" role="heading" aria-level="2">Asistente</div>
+          <button type="button" class="icon-button" aria-label="Cerrar el asistente" (click)="toggle()">
+            <app-icon name="x" [size]="18" />
+          </button>
+        </div>
 
-      <div #list class="assistant__messages">
-        @for (message of manager.messages(); track message.id) {
-          <div class="assistant__message" [class.assistant__message--user]="message.author === 'user'">{{ message.text }}</div>
-        }
-      </div>
+        <div #list class="assistant__messages">
+          @for (message of manager.messages(); track message.id) {
+            <div class="assistant__message" [class.assistant__message--user]="message.author === 'user'">{{ message.text }}</div>
+          }
+        </div>
 
-      <div class="assistant__form">
-        <input
-          class="assistant__input"
-          type="text"
-          placeholder="Escribe tu pregunta…"
-          aria-label="Mensaje para el asistente"
-          [value]="draft()"
-          (input)="onInput($event)"
-          (keydown.enter)="send()"
-        />
-        <button type="button" class="icon-button assistant__send" aria-label="Enviar" (click)="send()">
-          <app-icon name="send" [size]="18" />
-        </button>
+        <div class="assistant__form">
+          <input
+            class="assistant__input"
+            type="text"
+            placeholder="Escribe tu pregunta…"
+            aria-label="Mensaje para el asistente"
+            [value]="draft()"
+            [disabled]="manager.thinking()"
+            (input)="onInput($event)"
+            (keydown.enter)="send()"
+          />
+          <button type="button" class="icon-button assistant__send" aria-label="Enviar" (click)="send()">
+            <app-icon name="send" [size]="18" />
+          </button>
+        </div>
       </div>
-    </div>
-  }
+    }
 
-  <button type="button" class="assistant__button" [attr.aria-expanded]="open()" aria-label="Abrir el asistente" (click)="toggle()">
-    <app-icon [name]="open() ? 'x' : 'message-circle'" [size]="26" />
-  </button>
-</div>
+    <button type="button" class="assistant__button" [attr.aria-expanded]="open()" aria-label="Abrir el asistente" (click)="toggle()">
+      <app-icon [name]="open() ? 'x' : 'message-circle'" [size]="26" />
+    </button>
+  </div>
+}

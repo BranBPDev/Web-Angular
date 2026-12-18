@@ -30,6 +30,12 @@ export class ProfileManager {
   readonly languagesState = this.stateOf(this.languages);
   readonly documentsState = this.stateOf(this.documents);
 
+  /** No hay perfil que mostrar (falta el usuario en la dirección). */
+  notFound(): void {
+    this.data.set(null);
+    this.status.set('not-found');
+  }
+
   /** Olvida el perfil cargado: la próxima vez que se pida se vuelve a descargar (p. ej. tras analizar un documento). */
   invalidate(): void {
     this.data.set(null);

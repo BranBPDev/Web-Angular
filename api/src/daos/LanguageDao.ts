@@ -33,6 +33,11 @@ export class LanguageDao extends BaseDao {
     return (await this.one<{ id: string }>('select id from languages where user_id = $1 and lower(name) = lower($2)', [userId, name])) !== null;
   }
 
+  async existingNames(userId: string): Promise<Set<string>> {
+    const rows = await this.db.query<{ name: string }>('select lower(name) as name from languages where user_id = $1', [userId]);
+    return new Set(rows.map((row) => row.name));
+  }
+
   async deleteBySourceFile(fileId: string): Promise<void> {
     await this.db.query('delete from languages where source_file_id = $1', [fileId]);
   }

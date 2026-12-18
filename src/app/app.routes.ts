@@ -1,12 +1,13 @@
-import { ActivatedRouteSnapshot, Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { ActivatedRouteSnapshot, Router, Routes } from '@angular/router';
 import { adminGuard, authGuard, guestGuard } from './guards/auth.guard';
 import { MainLayout } from './layouts/main-layout/main-layout';
 
 /**
  * Todas las rutas de la web en un único sitio. La URL refleja la jerarquía.
  *   /                         inicio de la plataforma (público)
- *   /u/<usuario>              perfil público de un usuario
- *   /u/<usuario>/projects     sus proyectos      (y /experience, /languages, /documents)
+ *   /profile?u=<usuario>      perfil de un usuario: la misma página para todos, adaptada a cada uno
+ *   /profile/projects?u=<usuario>   sus proyectos   (y /education, /experience, /languages, /documents)
  *   /account                  cuenta del usuario (con sesión)
  *   /admin                    administración     (administradores)
  *   /login  /register  /verify    acceso (sin cabecera ni pie)
@@ -27,8 +28,8 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/home/home').then((m) => m.Home),
       },
       {
-        path: 'u/:slug',
-        data: { breadcrumb: (route: ActivatedRouteSnapshot) => route.params['slug'] },
+        path: 'profile',
+        data: { breadcrumb: (route: ActivatedRouteSnapshot) => String(route.queryParams['u'] ?? ''), keepQuery: true },
         loadComponent: () => import('./pages/profile/profile-shell/profile-shell').then((m) => m.ProfileShell),
         children: [
           {
@@ -102,6 +103,17 @@ export const routes: Routes = [
     title: 'Verificar correo · branbp.com',
     canActivate: [guestGuard],
     loadComponent: () => import('./pages/verify/verify').then((m) => m.Verify),
+  },
+  // Direcciones antiguas (/u/usuario) hacia la nueva forma (/profile?u=usuario)
+  {
+    path: 'u/:slug',
+    pathMatch: 'full',
+    redirectTo: (route) => inject(Router).createUrlTree(['/profile'], { queryParams: { u: route.params['slug'] } }),
+  },
+  {
+    path: 'u/:slug/:section',
+    pathMatch: 'full',
+    redirectTo: (route) => inject(Router).createUrlTree(['/profile', route.params['section']], { queryParams: { u: route.params['slug'] } }),
   },
   { path: '**', redirectTo: '' },
 ];

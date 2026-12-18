@@ -61,6 +61,11 @@ export class EducationDao extends BaseDao {
     return row !== null;
   }
 
+  async existingKeys(userId: string): Promise<Set<string>> {
+    const rows = await this.db.query<{ title: string; institution: string }>('select lower(title) as title, lower(institution) as institution from education where user_id = $1', [userId]);
+    return new Set(rows.map((row) => `${row.title}|${row.institution}`));
+  }
+
   async deleteBySourceFile(fileId: string): Promise<void> {
     await this.db.query('delete from education where source_file_id = $1', [fileId]);
   }

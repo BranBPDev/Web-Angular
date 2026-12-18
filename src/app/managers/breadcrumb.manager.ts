@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
+import { ActivatedRouteSnapshot, NavigationEnd, Params, Router } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { Breadcrumb } from '../models/breadcrumb.model';
 
@@ -27,14 +27,18 @@ export class BreadcrumbManager {
   private build(): Breadcrumb[] {
     const crumbs: Breadcrumb[] = [];
     let url = '';
+    let query: Params | null = null;
     let route: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root;
 
     while (route) {
       const segment = route.url.map((part) => part.path).join('/');
       if (segment) url += `/${segment}`;
 
+      // Las rutas con keepQuery (el perfil) conservan sus parámetros en sus migas y en las de sus páginas.
+      if (route.routeConfig?.data?.['keepQuery'] === true) query = { ...route.queryParams };
+
       const label = this.labelOf(route);
-      if (label) crumbs.push({ label, url: url || '/' });
+      if (label) crumbs.push({ label, url: url || '/', query });
       route = route.firstChild;
     }
     return crumbs;

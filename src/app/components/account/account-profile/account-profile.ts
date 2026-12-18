@@ -6,7 +6,7 @@ import { NAME_MAX_LENGTH } from '../../../config/app.constants';
 import { AccountManager } from '../../../managers/account.manager';
 import { SessionManager } from '../../../managers/session.manager';
 import { AsyncAction } from '../../../utils/async-action';
-import { profilePath } from '../../../utils/profile-path';
+import { profileAddress, profileLink } from '../../../utils/profile-link';
 import { ROLE_LABELS } from '../../../utils/role-labels';
 import { FormField } from '../../form/form-field/form-field';
 import { Badge } from '../../ui/badge/badge';
@@ -27,7 +27,8 @@ export class AccountProfile {
     const user = this.session.user();
     return user ? ROLE_LABELS[user.role] : '';
   });
-  protected readonly profileLink = computed(() => profilePath(this.session.user()?.slug ?? ''));
+  protected readonly link = computed(() => profileLink(this.session.user()?.slug ?? ''));
+  protected readonly address = computed(() => profileAddress(this.session.user()?.slug ?? ''));
   protected readonly memberSince = computed(() => {
     const user = this.session.user();
     return user ? new Date(user.createdAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';

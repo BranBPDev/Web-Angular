@@ -67,6 +67,11 @@ export class FileManager {
     return this.require(user.id, id);
   }
 
+  /** Busca las imágenes de las empresas de la experiencia del usuario. */
+  completeImages(user: User): Promise<number> {
+    return this.builder.completeImages(user.id);
+  }
+
   async setVisible(user: User, id: string, visible: boolean): Promise<UserFile> {
     await this.require(user.id, this.validId(id));
     await this.documents.setVisibleByFile(user.id, id, visible);

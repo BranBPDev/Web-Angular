@@ -115,6 +115,7 @@ export class App {
       .get('/api/account/files/:id/content', files.content)
       .post('/api/account/files/:id/analysis', files.saveAnalysis)
       .post('/api/account/files/:id/visibility', files.setVisibility)
+      .post('/api/account/profile/images', files.images)
       .post('/api/account/files/:id/delete', files.remove)
       .post('/api/account/outreach/test', outreach.sendTest)
       .get('/api/admin/check', admin.check);

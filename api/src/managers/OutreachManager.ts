@@ -28,7 +28,7 @@ export class OutreachManager {
     const testMode = OUTREACH.mode === 'test';
     const recipient = testMode ? OUTREACH.testRecipient : target.email;
 
-    const content = this.composer.compose(profile, target, `${this.siteUrl}/u/${profile.slug}`, testMode);
+    const content = this.composer.compose(profile, target, `${this.siteUrl}/profile?u=${profile.slug}`, testMode);
     await this.mailer.send({ ...this.templates.outreach(recipient, content), from: OUTREACH.from, replyTo: user.email });
     return { recipient, subject: content.subject, mode: OUTREACH.mode };
   }

@@ -39,6 +39,11 @@ export class LandingDao extends BaseDao {
       }));
   }
 
+  /** Sustituye un texto en las tarjetas de la página de inicio (para actualizar direcciones, por ejemplo). */
+  async replaceText(from: string, to: string): Promise<void> {
+    await this.db.query("update landing_items set text = replace(text, $1, $2) where text like '%' || $1 || '%'", [from, to]);
+  }
+
   count(): Promise<number> {
     return this.countRows('landing_sections');
   }

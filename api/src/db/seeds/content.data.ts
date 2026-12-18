@@ -128,7 +128,7 @@ export const LANDING_SEED: readonly NewLandingSection[] = [
     subtitle: null,
     position: 2,
     items: [
-      { icon: 'user', title: 'Crea tu cuenta', text: 'Regístrate con tu correo o con Google y recibe tu dirección propia: branbp.com/u/tu-nombre.', tag: null, position: 1 },
+      { icon: 'user', title: 'Crea tu cuenta', text: 'Regístrate con tu correo o con Google y recibe tu dirección propia: branbp.com/profile?u=tu-nombre.', tag: null, position: 1 },
       { icon: 'file-text', title: 'Cuéntanos quién eres', text: 'Aporta tu currículum y enlaza tu LinkedIn o InfoJobs. La IA preparará las secciones de tu perfil.', tag: 'Próximamente', position: 2 },
       { icon: 'search', title: 'Deja que busque por ti', text: 'Un asistente contactará con las empresas que encajan con el tipo de trabajo que buscas.', tag: 'Próximamente', position: 3 },
     ],
